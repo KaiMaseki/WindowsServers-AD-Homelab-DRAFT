@@ -45,7 +45,7 @@ For the networking part of the lab, a Private Switch, or `VMnet`, will be added 
 
 ### INSTALLATION
 
-Here is the step-by-step installation process as I install both `ActiveDirectory-DC01` and `ActiveDirectory-DC02`
+Here is the step-by-step installation process as I install both `ActiveDirectory-DC01`. `ActiveDirectory-DC02` follows the same steps
 
 <details>
   <summary> <h4> ActiveDirectory-DC01 </h4>  </summary>
