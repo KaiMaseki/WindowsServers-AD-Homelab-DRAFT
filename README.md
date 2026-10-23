@@ -4,7 +4,7 @@ This is an Enterprise-level Active Directory lab built in VMware Workstation Pro
 
 ## PURPOSE OF THIS LAB
 
-The purpose of this project is to design, configure, and secure a resilient, multi-tier corporate network baseline. This environment bridges theoretical infrastructure design with practical administrative operations. By simulating real-world enterprise lifecycles via raw virtual machines, this repository will demonstrate the following:
+The purpose of this project is to design, configure, and secure a resilient, multi-tier corporate network baseline. This environment bridges theoretical infrastructure design with practical administrative operations. By simulating real-world enterprise lifecycles via raw Virtual Machines (VMs), this repository will demonstrate the following:
 
 - Serve as hands-on proof of concept for modern system administration and help-desk practices.
 - Demonstrate the corporate standard.
@@ -14,3 +14,39 @@ The purpose of this project is to design, configure, and secure a resilient, mul
 - Creating custom Group Policy settings to restrict risky permissions and secure the network from attackers.
 - Maintain infrastructure stability.
 - Demonstrate Recovery and Rollback plans.
+
+## PHASE ONE - INSTALLING THE DOMAIN CONTROLLERS
+
+### CHOOSING THE VIRTUAL MACHINE SOFTWARE
+
+For this project, there will be two Domain Controllers named `ActiveDirectory-DC01` and `ActiveDirectory-DC02`. I have chosen to go with `VMWare Workstation Pro` since it is a free and powerful VM available for public usage. 
+
+<img width="953" height="482" alt="image" src="https://github.com/user-attachments/assets/45559220-3ff4-4210-9ca8-b6e7063e6654" />
+
+### INSTALLATION
+
+Here is the step-by-step installation process as I install both `ActiveDirectory-DC01` and `ActiveDirectory-DC02`
+
+<details>
+  <summary> <h4> ActiveDirectory-DC01 </h4>  </summary>
+  <br>
+  1. Create a New Virtual Machine <br> <img width="956" height="491" alt="image" src="https://github.com/user-attachments/assets/0aa60380-4549-4e0d-a1b7-2844b622121f" /> <br>
+  2. Chose "Typical Installation" <br> <img width="322" height="314" alt="image" src="https://github.com/user-attachments/assets/bd3cbdc1-c523-4821-b067-a4dab37aaca2" />
+ <br>
+  3. Chose "I will install the operating system later" <br> <img width="326" height="318" alt="image" src="https://github.com/user-attachments/assets/6a531199-9a9d-46f2-961a-e65bf67ae313" />
+ <br>
+  4. Configured the Guest Operating System to <code> Microsoft Windows </code> and  <code> Windows Server 2022 </code> <br> <img width="319" height="317" alt="image" src="https://github.com/user-attachments/assets/091a48f9-27ba-41c1-a996-42e6f0f98c83" /> <br>
+  5. Set the VM name and file location <br> <img width="319" height="311" alt="image" src="https://github.com/user-attachments/assets/283eb739-b6a9-483a-be6b-c55e888a0853" />
+  <br>
+  6. Allocate 60GB of storage and configure to be as a single file, due to not requiring any moving on this device and to give the best performance <br> <img width="320" height="311" alt="image" src="https://github.com/user-attachments/assets/c04b3d0a-c94b-4345-be2f-820c0df389e8" />
+ <br>
+  7. Verified information was correct on setup and proceeded to <code> Customize Hardware </code> <br> <img width="313" height="314" alt="image" src="https://github.com/user-attachments/assets/3edefdc3-1525-4ea4-874b-f393a1c4b8a0" />
+ <br>
+  8. 
+
+ 
+
+
+
+  
+</details>
