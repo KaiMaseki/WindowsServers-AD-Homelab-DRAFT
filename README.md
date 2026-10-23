@@ -50,23 +50,24 @@ Here is the step-by-step installation process as I install both `ActiveDirectory
 <details>
   <summary> <h4> ActiveDirectory-DC01 </h4>  </summary>
   <br>
-  1. Create a New Virtual Machine <br> <img width="956" height="491" alt="image" src="https://github.com/user-attachments/assets/0aa60380-4549-4e0d-a1b7-2844b622121f" /> <br>
-  2. Chose "Typical Installation" <br> <img width="322" height="314" alt="image" src="https://github.com/user-attachments/assets/bd3cbdc1-c523-4821-b067-a4dab37aaca2" />
+  1. Create a New Virtual Machine <br> <br> <img width="956" height="491" alt="image" src="https://github.com/user-attachments/assets/0aa60380-4549-4e0d-a1b7-2844b622121f" /> <br>
+  2. Chose "Typical Installation" <br> <br> <img width="322" height="314" alt="image" src="https://github.com/user-attachments/assets/bd3cbdc1-c523-4821-b067-a4dab37aaca2" />
  <br>
-  3. Chose "I will install the operating system later" <br> <img width="326" height="318" alt="image" src="https://github.com/user-attachments/assets/6a531199-9a9d-46f2-961a-e65bf67ae313" />
+  3. Chose "I will install the operating system later" <br> <br> <img width="326" height="318" alt="image" src="https://github.com/user-attachments/assets/6a531199-9a9d-46f2-961a-e65bf67ae313" />
  <br>
-  4. Configured the Guest Operating System to <code> Microsoft Windows </code> and  <code> Windows Server 2022 </code> <br> <img width="319" height="317" alt="image" src="https://github.com/user-attachments/assets/091a48f9-27ba-41c1-a996-42e6f0f98c83" /> <br>
-  5. Set the VM name and file location <br> <img width="319" height="311" alt="image" src="https://github.com/user-attachments/assets/283eb739-b6a9-483a-be6b-c55e888a0853" />
+  4. Configured the Guest Operating System to <code> Microsoft Windows </code> and  <code> Windows Server 2022 </code> <br> <br> <img width="319" height="317" alt="image" src="https://github.com/user-attachments/assets/091a48f9-27ba-41c1-a996-42e6f0f98c83" /> <br>
+  5. Set the VM name and file location <br> <br> <img width="319" height="311" alt="image" src="https://github.com/user-attachments/assets/283eb739-b6a9-483a-be6b-c55e888a0853" />
   <br>
-  6. Allocate 60GB of storage and configure to be as a single file, due to not requiring any moving on this device and to give the best performance <br> <img width="320" height="311" alt="image" src="https://github.com/user-attachments/assets/c04b3d0a-c94b-4345-be2f-820c0df389e8" />
+  6. Allocate 60GB of storage and configure to be as a single file, due to not requiring any moving on this device and to give the best performance <br> <br> <img width="320" height="311" alt="image" src="https://github.com/user-attachments/assets/c04b3d0a-c94b-4345-be2f-820c0df389e8" />
  <br>
-  7. Verified information was correct on setup and proceeded to <code> Customize Hardware </code> <br> <img width="313" height="314" alt="image" src="https://github.com/user-attachments/assets/3edefdc3-1525-4ea4-874b-f393a1c4b8a0" />
+  7. Verified information was correct on setup and proceeded to <code> Customize Hardware </code> <br> <br> <img width="313" height="314" alt="image" src="https://github.com/user-attachments/assets/3edefdc3-1525-4ea4-874b-f393a1c4b8a0" />
  <br>
-  8. 
+  8. Allocated 4GB of RAM to the VM to ensure smooth, functional operation <br> <br> <img width="558" height="495" alt="image" src="https://github.com/user-attachments/assets/222dfc92-398f-485e-bde2-958bc26deec5" />
+ <br>
+  9. Changed the <code> Network Adapter </code> to be <code> Custom: Specific virtual network </code> and selected <code> VMnet2 </code> as the option <br> <br> <img width="558" height="492" alt="image" src="https://github.com/user-attachments/assets/616c8f47-32ef-4cb2-9566-ca608707ed34" />
+ <br>
+  10. Verified settings one last time <br> <br> <img width="320" height="314" alt="image" src="https://github.com/user-attachments/assets/ac6ef15f-653d-4d94-a99d-9bfede615fa5" />
+ <br> <br>
 
- 
-
-
-
-  
+The VM <code> ActiveDirectory-DC01 </code> has now been created <br> <br> <img width="956" height="504" alt="image" src="https://github.com/user-attachments/assets/c4bdf747-4c7d-4ea6-857a-6bff3469de2e" /> 
 </details>
