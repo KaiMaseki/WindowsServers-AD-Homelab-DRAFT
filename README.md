@@ -31,12 +31,12 @@ For the networking part of the lab, a Private Switch, or `VMnet`, will be added 
   <summary> <h4> Adding a Private Switch on VMWare Workstation Pro </h4>  </summary>
   <br>
 
-  1. Opened the <code> Virtual Network Editor </code> and gave <code> UAC Privileges </code> to change the settings <br> <img width="442" height="385" alt="image" src="https://github.com/user-attachments/assets/878a8a30-1817-4eb7-9588-800e0d0269ed" />
- <br> <br>
-  2. Added <code> VMnet2 </code> to the <code> Virtual Network Editor </code> <br> <img width="443" height="386" alt="image" src="https://github.com/user-attachments/assets/85141e7f-6daf-4dcc-85d7-ede54279cfb2" />
- <br> <br>
-  3. Verified that <code> Host-only </code> was checked, along with both <code> Connect a host virtual adapter to this network </code> and <code> Use Local DHCP service to distribute IP address to VMs </code> <br> <img width="443" height="383" alt="image" src="https://github.com/user-attachments/assets/b454fa83-7af3-41a3-9428-f565b33324d3" />
- <br> <br>
+  1. Opened the <code> Virtual Network Editor </code> and gave <code> UAC Privileges </code> to change the settings <br> <br> <img width="442" height="385" alt="image" src="https://github.com/user-attachments/assets/878a8a30-1817-4eb7-9588-800e0d0269ed" />
+ <br>
+  2. Added <code> VMnet2 </code> to the <code> Virtual Network Editor </code> <br> <br> <img width="443" height="386" alt="image" src="https://github.com/user-attachments/assets/85141e7f-6daf-4dcc-85d7-ede54279cfb2" />
+ <br>
+  3. Verified that <code> Host-only </code> was checked, along with both <code> Connect a host virtual adapter to this network </code> and <code> Use Local DHCP service to distribute IP address to VMs </code> <br> <br> <img width="443" height="383" alt="image" src="https://github.com/user-attachments/assets/b454fa83-7af3-41a3-9428-f565b33324d3" />
+ <br>
 
   VMnet2 has now being configured as a Private Switch for VMWare Workstation Pro.
 </details>
