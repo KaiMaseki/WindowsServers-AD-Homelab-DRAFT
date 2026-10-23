@@ -4,7 +4,7 @@ This is an Enterprise-level Active Directory lab built in VMware Workstation Pro
 
 ## PURPOSE OF THIS LAB
 
-The purpose of this project is to design, configure, and secure a resilient, multi-tier corporate network baseline. This environment bridges theoretical infrastructure design with practical administrative operations. By simulating interpretations of real-world enterprise lifecycles via the the methodology of raw virtual machines, this repository will demonstrate the following:
+The purpose of this project is to design, configure, and secure a resilient, multi-tier corporate network baseline. This environment bridges theoretical infrastructure design with practical administrative operations. By simulating real-world enterprise lifecycles via raw virtual machines, this repository will demonstrate the following:
 
 - Serve as hands-on proof of concept for modern system administration and help-desk practices.
 - Demonstrate the corporate standard.
