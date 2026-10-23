@@ -15,13 +15,27 @@ The purpose of this project is to design, configure, and secure a resilient, mul
 - Maintain infrastructure stability.
 - Demonstrate Recovery and Rollback plans.
 
-## PHASE ONE - INSTALLING THE DOMAIN CONTROLLERS
+## PREREQUISITES
 
 ### CHOOSING THE VIRTUAL MACHINE SOFTWARE
 
 For this project, there will be two Domain Controllers named `ActiveDirectory-DC01` and `ActiveDirectory-DC02`. I have chosen to go with `VMWare Workstation Pro` since it is a free and powerful VM available for public usage. 
 
 <img width="953" height="482" alt="image" src="https://github.com/user-attachments/assets/45559220-3ff4-4210-9ca8-b6e7063e6654" />
+
+### ADDING A PRIVATE SWITCH TO VMWARE WORKSTATION PRO
+
+For the networking part of the lab, a Private Switch, or `VMnet`, will be added to the hypervisor, due to prevent conflicts of the Home Internet with the VMs.
+
+<details>
+  <summary> <h4> Adding a Private Switch on VMWare Workstation Pro </h4>  </summary>
+  <br>
+
+  1.
+  
+</details>
+
+## PHASE ONE - INSTALLING THE DOMAIN CONTROLLERS
 
 ### INSTALLATION
 
