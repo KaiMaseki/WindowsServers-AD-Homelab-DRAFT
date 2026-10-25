@@ -86,7 +86,7 @@ Windows Server 2022 must now be installed onto the VM and undergo the first-time
   4. Read through the <code> EULA </code> and accepted the <code> Microsoft Software Licensing Terms </code> <br> <br> <img width="516" height="383" alt="image" src="https://github.com/user-attachments/assets/624f9b91-70ca-496c-9708-0d66233c76ac" />
  <br>
   5. Chose <code> Custom Installation </code> since this is a brand new installation of the OS <br> <br> <img width="515" height="380" alt="image" src="https://github.com/user-attachments/assets/1eb1ec92-d95c-4115-9437-004e5ba3f150" /> <br>
-  6. Due to Windows automatically making partitions, I chose the 60GB of unallocated space for the installation <br> <br> <img width="516" height="384" alt="image" src="https://github.com/user-attachments/assets/60c9007d-05a9-45f0-b8f5-39525038881e" />
+  6. Due to Windows automatically making partitions, I chose the <code> 60GB of unallocated space </code> for the installation <br> <br> <img width="516" height="384" alt="image" src="https://github.com/user-attachments/assets/60c9007d-05a9-45f0-b8f5-39525038881e" />
  <br>
   7. Allowed the installation to execute before the automatic restart of the VM <br> <br> <img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/fa73bc88-d1ce-4a31-8c7a-94931bc81333" />
  <br>
