@@ -78,21 +78,24 @@ Windows Server 2022 must now be installed onto the VM and undergo the first-time
 
 <details>
   <summary> <h4> Installing Windows Server 2022 onto ActiveDirectory-DC01 </h4>  </summary>
-  1. Mounted the Windows Server 2022 ISO onto the VM <br> <br> <img width="556" height="496" alt="image" src="https://github.com/user-attachments/assets/1dd4dc99-1eca-4027-9a11-835f182285c8" />
+  1. Mounted the <code> Windows Server 2022 ISO </code> onto the VM <br> <br> <img width="556" height="496" alt="image" src="https://github.com/user-attachments/assets/1dd4dc99-1eca-4027-9a11-835f182285c8" />
  <br>
-  2. Started the installation process for Windows Server 2022 <br> <br> <img width="957" height="502" alt="image" src="https://github.com/user-attachments/assets/d804a42b-ab94-4594-9087-7535c18c7078" /> <br>
-  3. Verified the correct Operating System (OS) was being installed (Windows Server 2022 Evaluation Edition) <br> <br> <img width="510" height="380" alt="image" src="https://github.com/user-attachments/assets/46953af0-db7c-42ce-a485-9191fc6ad620" />
+  2. Started the installation process for <code> Windows Server 2022 ISO </code> <br> <br> <img width="957" height="502" alt="image" src="https://github.com/user-attachments/assets/d804a42b-ab94-4594-9087-7535c18c7078" /> <br>
+  3. Verified the correct Operating System (OS) was being installed <code> (Windows Server 2022 ISO Evaluation Edition Desktop Experience) </code> <br> <br> <img width="510" height="383" alt="image" src="https://github.com/user-attachments/assets/39bb8d09-2be7-4d4a-be0e-53629b57779f" />
  <br>
-  4. Read through the EULA and accepted the Microsoft Software Licensing Terms <br> <br> <img width="516" height="383" alt="image" src="https://github.com/user-attachments/assets/624f9b91-70ca-496c-9708-0d66233c76ac" />
+  4. Read through the <code> EULA </code> and accepted the <code> Microsoft Software Licensing Terms </code> <br> <br> <img width="516" height="383" alt="image" src="https://github.com/user-attachments/assets/624f9b91-70ca-496c-9708-0d66233c76ac" />
  <br>
-  5. Chose "Custom Installation" since this is a brand new installation of the OS <br> <br> <img width="515" height="380" alt="image" src="https://github.com/user-attachments/assets/1eb1ec92-d95c-4115-9437-004e5ba3f150" /> <br>
+  5. Chose <code> Custom Installation </code> since this is a brand new installation of the OS <br> <br> <img width="515" height="380" alt="image" src="https://github.com/user-attachments/assets/1eb1ec92-d95c-4115-9437-004e5ba3f150" /> <br>
   6. Due to Windows automatically making partitions, I chose the 60GB of unallocated space for the installation <br> <br> <img width="516" height="384" alt="image" src="https://github.com/user-attachments/assets/60c9007d-05a9-45f0-b8f5-39525038881e" />
  <br>
   7. Allowed the installation to execute before the automatic restart of the VM <br> <br> <img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/fa73bc88-d1ce-4a31-8c7a-94931bc81333" />
  <br>
-  8. Once the installation finished, the Administration password had to be configured <br> <br> <img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/dccde1ee-5137-4757-b2dc-499184c2fa76" />
-  9. To keep
+  8. Once the installation finished, the Administration password had to be configured <br> <br> <img width="515" height="382" alt="image" src="https://github.com/user-attachments/assets/d9a9e6e6-5f4f-44bc-aebf-ce7b5a30f891" />
+ <br>
+  9. Normally the Password would follow the protocols of password complexity, but for the sake of this lab, I am keeping it to <code> P@ssw0rd </code> and will add it to a Password Manager like <code> LastPass </code> for remembering later onwards if the password has been forgotten <br> <br> <img width="510" height="377" alt="image" src="https://github.com/user-attachments/assets/1733f392-e330-43e2-a1a5-b614f2711e28" />
  <br> 
-
-  
+  10. Verified password had been successfully changed at login <br> <br> <img width="512" height="381" alt="image" src="https://github.com/user-attachments/assets/7a61bb00-4af7-462e-9579-e3b4502abaa0" />
+ <br>
+  <code> Windows Server 2022 Evaluation Edition (Desktop Experience) </code> has now been successfully installed onto <code> ActiveDirectory-DC01 </code> <br> <br> <img width="512" height="387" alt="image" src="https://github.com/user-attachments/assets/ea8b1c78-5d79-4686-878e-d0cb353f9a0c" />
+ <br>  
 </details>
