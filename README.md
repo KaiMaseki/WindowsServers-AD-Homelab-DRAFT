@@ -43,9 +43,9 @@ For the networking part of the lab, a Private Switch, or `VMnet`, will be added 
 
 ## PHASE ONE - INSTALLING THE DOMAIN CONTROLLERS
 
-### INSTALLATION
+### SETTING UP ACTIVEDIRECTORY-DC01 ON VMWARE WORKSTATION PRO
 
-Here is the step-by-step installation process as I install both `ActiveDirectory-DC01`. `ActiveDirectory-DC02` follows the same steps
+Here is the step-by-step installation process as I install both `ActiveDirectory-DC01`
 
 <details>
   <summary> <h4> ActiveDirectory-DC01 </h4>  </summary>
@@ -70,4 +70,29 @@ Here is the step-by-step installation process as I install both `ActiveDirectory
  <br> <br>
 
 The VM <code> ActiveDirectory-DC01 </code> has now been created <br> <br> <img width="956" height="504" alt="image" src="https://github.com/user-attachments/assets/c4bdf747-4c7d-4ea6-857a-6bff3469de2e" /> 
+</details>
+
+## INSTALLING WINDOWS SERVER 2022 TO ACTIVEDIRECTORY-DC01
+
+Windows Server 2022 must now be installed onto the VM and undergo the first-time configuration
+
+<details>
+  <summary> <h4> Installing Windows Server 2022 onto ActiveDirectory-DC01 </h4>  </summary>
+  1. Mounted the Windows Server 2022 ISO onto the VM <br> <br> <img width="556" height="496" alt="image" src="https://github.com/user-attachments/assets/1dd4dc99-1eca-4027-9a11-835f182285c8" />
+ <br>
+  2. Started the installation process for Windows Server 2022 <br> <br> <img width="957" height="502" alt="image" src="https://github.com/user-attachments/assets/d804a42b-ab94-4594-9087-7535c18c7078" /> <br>
+  3. Verified the correct Operating System (OS) was being installed (Windows Server 2022 Evaluation Edition) <br> <br> <img width="510" height="380" alt="image" src="https://github.com/user-attachments/assets/46953af0-db7c-42ce-a485-9191fc6ad620" />
+ <br>
+  4. Read through the EULA and accepted the Microsoft Software Licensing Terms <br> <br> <img width="516" height="383" alt="image" src="https://github.com/user-attachments/assets/624f9b91-70ca-496c-9708-0d66233c76ac" />
+ <br>
+  5. Chose "Custom Installation" since this is a brand new installation of the OS <br> <br> <img width="515" height="380" alt="image" src="https://github.com/user-attachments/assets/1eb1ec92-d95c-4115-9437-004e5ba3f150" /> <br>
+  6. Due to Windows automatically making partitions, I chose the 60GB of unallocated space for the installation <br> <br> <img width="516" height="384" alt="image" src="https://github.com/user-attachments/assets/60c9007d-05a9-45f0-b8f5-39525038881e" />
+ <br>
+  7. Allowed the installation to execute before the automatic restart of the VM <br> <br> <img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/fa73bc88-d1ce-4a31-8c7a-94931bc81333" />
+ <br>
+  8. Once the installation finished, the Administration password had to be configured <br> <br> <img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/dccde1ee-5137-4757-b2dc-499184c2fa76" />
+  9. To keep
+ <br> 
+
+  
 </details>
