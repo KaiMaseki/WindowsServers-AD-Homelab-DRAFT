@@ -41,7 +41,7 @@ For the networking part of the lab, a Private Switch, or `VMnet`, will be added 
   VMnet2 has now being configured as a Private Switch for VMWare Workstation Pro.
 </details>
 
-## PHASE ONE - INSTALLING THE DOMAIN CONTROLLERS
+## PHASE ONE - INSTALLING THE DOMAIN CONTROLLER
 
 ### SETTING UP ACTIVEDIRECTORY-DC01 ON VMWARE WORKSTATION PRO
 
@@ -201,4 +201,21 @@ The final part of this phase is taking a VM snapshot. That way, if anything goes
 
 ## END OF PHASE 1
 
-## PHASE 2
+## PHASE 2: POWERSHELL SCRIPTING AND AUTOMATION
+
+### CREATING A CSV DATA SHEET
+
+In order to add the fictional employees to the Active Directory, a Comma-Separated Value (CSV) file would make it easier for data to be read by the PowerShell script
+
+<details>
+  <summary> <h4> CREATING THE CSV DATA SHEET </h4>  </summary>
+  
+  1. Opened up Notepad and created blocks of text which contained the following variables: <code> FirstName, LastName, JobTitle, Department, Group </code> <br> <br> <img width="959" height="389" alt="image" src="https://github.com/user-attachments/assets/6cf2560a-8e8d-4560-9309-9cf0803665ed" />
+ <br>
+  2. Saved the data as <code> corporate_roster.csv </code> <br> <br> <img width="850" height="331" alt="image" src="https://github.com/user-attachments/assets/6fef0f67-37fa-4d82-92d6-d00eb2bc6185" />
+ <br>
+
+ The CSV file has now been created
+</details>
+
+In creating the CSV file, using `Headers` such as `FirstName, LastName, JobTitle, Department, & Group` will act as `variables` for the code. The PowerShell script will then read out the words and automatically map them out according to how the `variables` are set up in the `.CSV` file. Meanwhile, the other part of the PowerShell script will automatically place them inside their proper departments based on the specific group codes such as `GG-IT-Staff, GG-IT-Admins, GG-HR-Staff` etc. 
