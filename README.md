@@ -155,8 +155,9 @@ Now it is time to shift from the Workgroup (individual networks) to a Domain (Ma
   7. Installed the <code> Active Directory Domain Services </code> role and verified automatic restart if required <br> <br> <img width="491" height="347" alt="image" src="https://github.com/user-attachments/assets/1beebee2-42d3-40ca-968d-4adef52c4cb6" />
  <br>
   8. Promoted the server to a <code> Domain Controller </code> <br> <br> <img width="489" height="348" alt="image" src="https://github.com/user-attachments/assets/9277e671-461d-470d-b435-19f48fa48ab8" />
-  9. Clicked on <code> Add a new forest </code> and renamed the root domain to an example company: <code> nexus.local </code> <br> <br>  <br>
- <br>
+  <br>
+  9. Clicked on <code> Add a new forest </code> and renamed the root domain to an example company: <code> nexus.local </code> 
+ <br> <br>
   10. Verified the functional levels, the <code> Domain Name System (DNS) Server </code> and <code> Global Catalog (GC) </code> is checked, and typed the password for the <code> Directory Services Restore Mode </code> as a safe-mode password. This is for if the database needs to be taken offline and repaired. Once again, the <code> Password Complexities </code> would be adhered to, but for the sake of the lab, <code> P@ssw0rd </code> will be used as the example password <br> <br> <img width="491" height="364" alt="image" src="https://github.com/user-attachments/assets/a82e2a3d-b3ec-4ea2-b1dc-f9fd593760fe" />
  <br>
   11. <code> ISSUE </code> I got a weird warning that I did not quite understand regarding the <code> DNS delegation </code> <br> <br> <img width="488" height="365" alt="image" src="https://github.com/user-attachments/assets/c6121a95-e3bd-43da-8829-93326bf3082e" />
@@ -173,5 +174,31 @@ Now it is time to shift from the Workgroup (individual networks) to a Domain (Ma
  <br>
   18. The Domain has now changed to <code> NEXUS/Administrator </code> <br> <br> <img width="950" height="452" alt="image" src="https://github.com/user-attachments/assets/27a9286d-fff1-4dd9-830d-a0d506a711f2" />
  <br>
+
+ <code> ActiveDirectory-DC01 </code> has now been promoted to a Domain Controller of the <code> NEXUS </code> Corporate Domain <br> <br> <img width="950" height="413" alt="image" src="https://github.com/user-attachments/assets/552b80c8-26c5-497c-8052-57f83d434120" />
  <br>
-</details>            
+</details>
+
+### DNS CHECK AND VALIDATION
+
+Validate that the DNS is functioning properly
+
+<details>
+  <summary> <h4> DNS CHECK AND VALIDATION </h4>  </summary>
+
+  1. Clicked on <code> Local Server </code> and clicked on <code> Ethernet </code> <br> <br> <img width="956" height="437" alt="image" src="https://github.com/user-attachments/assets/9a91dbf8-f684-4602-853a-7df0840d5fce" />
+ <br>
+  2. As per the screenshot, the <code> DNS </code> is set to <code> 127.0.0.1 </code> <br> <br> <img width="730" height="383" alt="image" src="https://github.com/user-attachments/assets/05162b79-693f-409a-af24-ea4d2e16cab6" />
+ <br>
+ Everything is according to order
+</details>
+
+### VM SNAPSHOT (ROLLBACK PLAN)
+
+The final part of this phase is taking a VM snapshot. That way, if anything goes wrong or there is a need to revert to a functioning build, the VM can be rolled back to a previous working state
+
+<img width="942" height="419" alt="image" src="https://github.com/user-attachments/assets/338d63fb-c9a2-46de-b51f-a488d9ced6f3" />
+
+## END OF PHASE 1
+
+## PHASE 2
