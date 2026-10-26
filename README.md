@@ -136,6 +136,20 @@ Since the Domain Controller is a critical server of the Active Directory, a Stat
 
 ### SETTING UP A CORPORATE DOMAIN
 
-Once the Domain Controller has been configured properly, the Corporate Domain needs to be set up in order for other computers to join the Domain
+Now it is time to shift from the Workgroup (individual networks) to a Domain (Managed network). Once the Domain Controller has been configured properly, the Corporate Domain needs to be set up in order for other computers to be able to locate and join the Domain       
 
-1. 
+<details>
+  <summary> <h4> SETTING UP A CORPORATE DOMAIN </h4> </summary>
+  1. <code> ISSUE </code> When I first was trying to figure out how to start setting up the Corporate Domain, I was not sure where to start from the Dashboard <br> <br> <img width="956" height="417" alt="image" src="https://github.com/user-attachments/assets/80870eb3-0343-46fb-b428-4a3274ba4ce6" />
+ <br>
+  2. <code> RESOLUTION </code> I found out through some Googling, that I had to <code> Install the Active Directory Domain Service Role </code>, then <code> Promote the Active Directory to a Domain Controller </code> so I clicked onto <code> Manage </code> and then open the <code> Add Roles and Features Wizard </code> <br> <br> <img width="957" height="417" alt="image" src="https://github.com/user-attachments/assets/c9661290-c430-412c-b34d-806d168ade6c" />
+ <br>
+  3. Clicked on <code> Role-based or feature-based installation </code> <br> <br> <img width="491" height="346" alt="image" src="https://github.com/user-attachments/assets/5131642c-d83a-4cff-a5f7-6083ba802636" />
+ <br>
+  4. Selected the <code> ActiveDirectory-DC01 Server </code> from the list <br> <br> <img width="491" height="348" alt="image" src="https://github.com/user-attachments/assets/751b0a0c-360b-4de7-aa87-c6deb1f21dcd" />
+ <br>
+  5. Added <code> Active Directory Domain Services </code> as a Server Role <br> <br> <img width="622" height="353" alt="image" src="https://github.com/user-attachments/assets/0ae8d974-6d96-4d1a-899a-cde8e4817481" />
+ <br>
+  6. Verified that features such as <code> Group Policy Management </code> , <code> Remote Server Administration Tools </code>, and <code> Windows PowerShell </code> were being added <br> <br> <img width="488" height="344" alt="image" src="https://github.com/user-attachments/assets/4e60f1f5-2306-4fe0-b693-350a45860ff6" />
+ <br>
+</details>            
