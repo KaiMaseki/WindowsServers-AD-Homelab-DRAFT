@@ -99,5 +99,36 @@ Windows Server 2022 must now be installed onto the VM and undergo the first-time
   <code> Windows Server 2022 Evaluation Edition (Desktop Experience) </code> has now been successfully installed onto <code> ActiveDirectory-DC01 </code> <br> <br> <img width="512" height="387" alt="image" src="https://github.com/user-attachments/assets/ea8b1c78-5d79-4686-878e-d0cb353f9a0c" />
  <br>
   For personal preference, I also installed VMTools to match the same resolution as my monitor <br> <br> <img width="959" height="505" alt="image" src="https://github.com/user-attachments/assets/5fc48a59-1a26-4cbf-912d-c0d48a7dfa43" />
- <br> 
+ <br>
   </details>
+
+### RENAMING THE SERVER
+
+ <details>
+  <summary>  <H4> RENAMING THE SERVER </H4>  </summary>
+
+  Since the server does not have a proper name, I went ahead and renamed the server as follows:
+
+  1. Went to <code> local server </code> <br> <br> <img width="958" height="503" alt="image" src="https://github.com/user-attachments/assets/47b089b4-03a9-4b93-8213-5bd9af9b5bbd" />
+ <br>
+  2. Went to <code> System Properties </code> <br> <br> <img width="275" height="294" alt="image" src="https://github.com/user-attachments/assets/c1d90f10-69c0-465c-935d-43171e60192f" />
+  3. Changed the Computer Name to <code> ACTIVEDIRECTORY-DC01 </code> <br> <br> <img width="269" height="284" alt="image" src="https://github.com/user-attachments/assets/66acf201-b130-4292-8432-54f0a4e36d83" />
+ <br>
+  4. Restarted the VM and verified the name change went into effect <br> <br> <img width="816" height="287" alt="image" src="https://github.com/user-attachments/assets/fe165546-b6f0-4548-9885-acbe17ea754f" />
+ <br>
+</details>
+
+### ASSIGNING A STATIC IP TO `ACTIVEDIRECTORY-DC01`
+
+Since the Domain Controller is a critical server of the Active Directory, a Static IP is fundamental in order for the Workstations to be able to communicate with the Domain Controller via the DNS Servers. Otherwise nobody would be able to login
+
+<details>
+  <summary> <h4> ASSIGNING A STATIC IP TO TO <code> ACTIVEDIRECTORY-DC01 </code> </h4> </summary>
+  1. Clicked on <code> Local Server </code> and went to <code> Ethernet0 </code> <br> <br> <img width="942" height="431" alt="image" src="https://github.com/user-attachments/assets/1fe51b4d-d1e3-4ac4-ac84-8813cb9944fb" />
+ <br>
+  2. Went to <code> Properties </code> and selected <code> Internet Protocol Version 4 (TCP/IPv4) </code> <br> <br> <img width="702" height="374" alt="image" src="https://github.com/user-attachments/assets/7899ba6f-4e55-4657-822f-18c1b709f21d" />
+ <br>
+  3. Set the Static IP to <code> 192.168.10.10 </code> as a simple layout for the purpose of this lab. Also set the subnet to <code> 255.255.255.0 </code> to define the local network boundary which locks the first three octets, being <code> 192.168.10 </code> whilst allowing up to 254 VMs to communicate to each other via the same isolated sandbox. Additionally, using the preferred DNS as <code> 127.0.0.1 </code> is universal as a technical code meaning "myself" hardcoded into every computer operating system. <br> <br> <img width="707" height="371" alt="image" src="https://github.com/user-attachments/assets/3f5002dd-c469-430a-b04f-c63423f8122c" />
+ <br>
+</details>
+ 
