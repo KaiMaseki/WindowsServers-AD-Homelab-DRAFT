@@ -152,4 +152,26 @@ Now it is time to shift from the Workgroup (individual networks) to a Domain (Ma
  <br>
   6. Verified that features such as <code> Group Policy Management </code> , <code> Remote Server Administration Tools </code>, and <code> Windows PowerShell </code> were being added <br> <br> <img width="488" height="344" alt="image" src="https://github.com/user-attachments/assets/4e60f1f5-2306-4fe0-b693-350a45860ff6" />
  <br>
+  7. Installed the <code> Active Directory Domain Services </code> role and verified automatic restart if required <br> <br> <img width="491" height="347" alt="image" src="https://github.com/user-attachments/assets/1beebee2-42d3-40ca-968d-4adef52c4cb6" />
+ <br>
+  8. Promoted the server to a <code> Domain Controller </code> <br> <br> <img width="489" height="348" alt="image" src="https://github.com/user-attachments/assets/9277e671-461d-470d-b435-19f48fa48ab8" />
+  9. Clicked on <code> Add a new forest </code> and renamed the root domain to an example company: <code> nexus.local </code> <br> <br>  <br>
+ <br>
+  10. Verified the functional levels, the <code> Domain Name System (DNS) Server </code> and <code> Global Catalog (GC) </code> is checked, and typed the password for the <code> Directory Services Restore Mode </code> as a safe-mode password. This is for if the database needs to be taken offline and repaired. Once again, the <code> Password Complexities </code> would be adhered to, but for the sake of the lab, <code> P@ssw0rd </code> will be used as the example password <br> <br> <img width="491" height="364" alt="image" src="https://github.com/user-attachments/assets/a82e2a3d-b3ec-4ea2-b1dc-f9fd593760fe" />
+ <br>
+  11. <code> ISSUE </code> I got a weird warning that I did not quite understand regarding the <code> DNS delegation </code> <br> <br> <img width="488" height="365" alt="image" src="https://github.com/user-attachments/assets/c6121a95-e3bd-43da-8829-93326bf3082e" />
+  12. <code> RESOLUTION </code> Upon further Googling, it appeared that this error was normal due to Windows looking for a parent DNS server to give authorized permissions. Since there was no parent zone, Windows flagged it as a warning to make sure there was no typos and prevent any kind of mistake. Verified that <code> Create DNS delegation </code> checkbox is unchecked. This is because this Domain Controller is the highest authority and there is no parent DNS, so it is unnecessary to check the option.  Clicked <code> Next </code> to continue with the installation <br> <br> <img width="486" height="359" alt="image" src="https://github.com/user-attachments/assets/c810d74d-9e98-48e9-b5f5-310f21a70d36" />
+ <br>
+  13. Verified the name of the NETBIOS domain name was spelt correctly as <code> NEXUS </code> <br> <br> <img width="494" height="362" alt="image" src="https://github.com/user-attachments/assets/3dd135fd-f47f-4d17-9a0a-59455950a13d" />
+ <br>
+  14. Verified the <code> PATHS </code> locations and ensured they are all correct. The <code> DATABASE </code> folder houses all raw data, the <code> LOG FILES </code> folder tracks whatever modifications are made to the data in real time before it is written to the main database, and the <code> SYSVOL </code> folder is a public folder across all Domain Controllers which then send login scripts and Group Policy configurations to all client workstations. Due to nothing needing to be modified, the pathings are left on the <code> Default C: Drive Paths </code> <br> <br> <img width="500" height="361" alt="image" src="https://github.com/user-attachments/assets/102dd798-e4de-45d3-ba6a-be0f6b8fe76d" />
+ <br>
+  15. Verified all final configurations of the <code> Active Directory Domain Services Configuration Wizard </code> <br> <br> <img width="488" height="362" alt="image" src="https://github.com/user-attachments/assets/048dac26-da0e-4737-8ba5-66a4c06d1b9d" />
+  16. Ran the <code> PREREQUISITE CHECK </code> and validated so Active Directory Domain Services can be installed on this VM. There were a few warnings that popped up, but I recalled looking them up on Google and not finding anything that I needed to worry about. Continued with the installation <br> <br> <img width="487" height="361" alt="image" src="https://github.com/user-attachments/assets/1c1b9a41-9591-4fda-b0e2-e027b740a0e5" />
+ <br>
+  17. Restarted the VM and completed the installation of the <code> Active Directory Domain Services </code> <br> <br> <img width="949" height="504" alt="image" src="https://github.com/user-attachments/assets/7118dc74-176c-4417-8df8-f0237eacc8d0" />
+ <br>
+  18. The Domain has now changed to <code> NEXUS/Administrator </code> <br> <br> <img width="950" height="452" alt="image" src="https://github.com/user-attachments/assets/27a9286d-fff1-4dd9-830d-a0d506a711f2" />
+ <br>
+ <br>
 </details>            
