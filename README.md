@@ -97,5 +97,7 @@ Windows Server 2022 must now be installed onto the VM and undergo the first-time
   10. Verified password had been successfully changed at login <br> <br> <img width="512" height="381" alt="image" src="https://github.com/user-attachments/assets/7a61bb00-4af7-462e-9579-e3b4502abaa0" />
  <br>
   <code> Windows Server 2022 Evaluation Edition (Desktop Experience) </code> has now been successfully installed onto <code> ActiveDirectory-DC01 </code> <br> <br> <img width="512" height="387" alt="image" src="https://github.com/user-attachments/assets/ea8b1c78-5d79-4686-878e-d0cb353f9a0c" />
- <br>  
-</details>
+ <br>
+  For personal preference, I also installed VMTools to match the same resolution as my monitor <br> <br> <img width="959" height="505" alt="image" src="https://github.com/user-attachments/assets/5fc48a59-1a26-4cbf-912d-c0d48a7dfa43" />
+ <br> 
+  </details>
