@@ -104,6 +104,8 @@ Windows Server 2022 must now be installed onto the VM and undergo the first-time
 
 ### RENAMING THE SERVER
 
+Since the Server name is still set to its default, I went ahead and changed the name of the Server 
+
  <details>
   <summary>  <H4> RENAMING THE SERVER </H4>  </summary>
 
@@ -128,7 +130,12 @@ Since the Domain Controller is a critical server of the Active Directory, a Stat
  <br>
   2. Went to <code> Properties </code> and selected <code> Internet Protocol Version 4 (TCP/IPv4) </code> <br> <br> <img width="702" height="374" alt="image" src="https://github.com/user-attachments/assets/7899ba6f-4e55-4657-822f-18c1b709f21d" />
  <br>
-  3. Set the Static IP to <code> 192.168.10.10 </code> as a simple layout for the purpose of this lab. Also set the subnet to <code> 255.255.255.0 </code> to define the local network boundary which locks the first three octets, being <code> 192.168.10 </code> whilst allowing up to 254 VMs to communicate to each other via the same isolated sandbox. Additionally, using the preferred DNS as <code> 127.0.0.1 </code> is universal as a technical code meaning "myself" hardcoded into every computer operating system. <br> <br> <img width="707" height="371" alt="image" src="https://github.com/user-attachments/assets/3f5002dd-c469-430a-b04f-c63423f8122c" />
+  3. Set the Static IP to <code> 192.168.10.10 </code> as a simple layout for the purpose of this lab. Also set the subnet to <code> 255.255.255.0 </code> to define the local network boundary which locks the first three octets, being <code> 192.168.10 </code> whilst allowing up to 254 VMs to communicate to each other via the same isolated sandbox. Additionally, using the preferred DNS as <code> 127.0.0.1 </code> as a loopback means that it is a universal technical code looping back into itself, and is hardcoded into every computer operating system. <br> <br> <img width="707" height="371" alt="image" src="https://github.com/user-attachments/assets/3f5002dd-c469-430a-b04f-c63423f8122c" />
  <br>
 </details>
- 
+
+### SETTING UP A CORPORATE DOMAIN
+
+Once the Domain Controller has been configured properly, the Corporate Domain needs to be set up in order for other computers to join the Domain
+
+1. 
