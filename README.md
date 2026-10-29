@@ -210,12 +210,103 @@ In order to add the fictional employees to the Active Directory, a Comma-Separat
 <details>
   <summary> <h4> CREATING THE CSV DATA SHEET </h4>  </summary>
   
-  1. Opened up Notepad and created blocks of text which contained the following variables: <code> FirstName, LastName, JobTitle, Department, Group </code> <br> <br> <img width="959" height="389" alt="image" src="https://github.com/user-attachments/assets/6cf2560a-8e8d-4560-9309-9cf0803665ed" />
+  1. Opened up Notepad and created blocks of text which contained the following variables: <code> FirstName, LastName, JobTitle, Department, Group </code> <br> <br> <img width="727" height="282" alt="image" src="https://github.com/user-attachments/assets/2cc547ce-2960-4fd7-b266-85c4aed685f4" />
  <br>
-  2. Saved the data as <code> corporate_roster.csv </code> <br> <br> <img width="850" height="331" alt="image" src="https://github.com/user-attachments/assets/6fef0f67-37fa-4d82-92d6-d00eb2bc6185" />
+  2. Saved the data as <code> corporate_roster.csv </code> <br> <br> <img width="668" height="221" alt="image" src="https://github.com/user-attachments/assets/74cec8f1-7b90-49ff-8321-c489123fedba" />
  <br>
 
- The CSV file has now been created
+The CSV file has now been created
 </details>
 
-In creating the CSV file, using `Headers` such as `FirstName, LastName, JobTitle, Department, & Group` will act as `variables` for the code. The PowerShell script will then read out the words and automatically map them out according to how the `variables` are set up in the `.CSV` file. Meanwhile, the other part of the PowerShell script will automatically place them inside their proper departments based on the specific group codes such as `GG-IT-Staff, GG-IT-Admins, GG-HR-Staff` etc. 
+In creating the CSV file, using `Headers` such as `FirstName, LastName, JobTitle, Department, & Group` will act as `variables` for the code. The PowerShell script will then read out the words and automatically map them out according to how the `variables` are set up in the `.CSV` file. Meanwhile, the other part of the PowerShell script will automatically place them inside their proper departments based on the specific group codes such as `GG-IT-Staff, GG-IT-Admins, GG-HR-Staff` etc.
+
+### CREATING THE AUTOMATED POWERSHELL SCRIPT
+
+The next step would be creating and implementing an automated PowerShell script. When I first learned how to use Active Directory, I was manually adding Organizational Units (OUs) and users. But this process is quite tedious. Someone suggested implementing a PowerShell script to me. So I thought of the conditions of the PowerShell script to automate this process. It would have to:
+
+1. Set up all the OUs and Sub-OUs for different countries of the fictional corporation `Nexus`, along with OUs such as `Computers`, `Service Machines`, `Servers`, and `Users`, which then would be divided into `HR`, `IT`, `Sales`, `Finance`, and `Miscellaneous Employees`
+2. Automate creating all 100 employees based on their name, department, position, and region
+3. Automate putting them all into their appropriate Sub-OUs for their departments
+4. Implement the condition of changing their password upon their first login 
+
+Since I am still learning about scripting, I had Google Gemini AI construct an automation script for me. I did however look at the code and wrote comments to help further my understanding of what the code is doing with my written comments in said code.
+
+```powershell
+# Master Active Directory Automation Script
+# Target: nexus.local
+
+# Import main functions and commands of Active Directory
+Import-Module ActiveDirectory
+
+# Search server for unique path names of domain
+$DomainDN = (Get-ADDomain).DistinguishedName
+$RootOUName = "Nexus_Enterprise"
+$RootOUPath = "OU=$RootOUName,$DomainDN"
+
+# Safety check for Nexus_Enterprise duplicate folders. If it does not exist, create one. If it does, skip action
+if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$RootOUName'")) {
+    New-ADOrganizationalUnit -Name $RootOUName -Path $DomainDN -Description "Root Corporate Container"
+    Write-Host "Created Root OU: $RootOUName" -ForegroundColor Green
+}
+
+# Create an array of sub-folders for the network
+$SubOUs = @("Corporate_Users", "Administrative_Accounts", "Security_Groups", "Corporate_Workstations")
+
+# Use For-Each Loop 
+foreach ($OU in $SubOUs) {
+    if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$OU'" -SearchBase $RootOUPath -SearchScope OneLevel)) {
+        New-ADOrganizationalUnit -Name $OU -Path $RootOUPath
+        Write-Host "Created Sub-OU: $OU" -ForegroundColor Green
+    }
+}
+
+# Path definitions for target provisioning locations
+$UserOUPath = "OU=Corporate_Users,$RootOUPath"
+$GroupOUPath = "OU=Security_Groups,$RootOUPath"
+
+# Ingest and parse the mock corporate roster CSV data
+$RosterPath = "C:\corporate_roster.csv"
+$Employees = Import-Csv -Path $RosterPath
+
+# Provisioning loop to build accounts dynamically
+foreach ($User in $Employees) {
+    # Generate unique corporate logon names (e.g., rsmith, edavis)
+    $SAMAccountName = ($User.FirstName.Substring(0,1) + $User.LastName).ToLower()
+    $UserPrincipalName = "$SAMAccountName@nexus.local"
+    $DisplayName = "$($User.LastName), $($User.FirstName)"
+    
+    # Establish a default, standardized complex initial password string
+    $SecurePassword = ConvertTo-SecureString "P@ssw0rd123!" -AsPlainText -Force
+    
+    # Check if target Security Group exists; create it dynamically if missing
+    if (-not (Get-ADGroup -Filter "Name -eq '$($User.Group)'")) {
+        New-ADGroup -Name $User.Group -GroupScope Global -GroupCategory Security -Path $GroupOUPath
+        Write-Host "Created Global Security Group: $($User.Group)" -ForegroundColor Cyan
+    }
+    
+    # Verify account uniqueness before executing creation commands
+    if (-not (Get-ADUser -Filter "SamAccountName -eq '$SAMAccountName'")) {
+        # Provision the user account entity with enterprise configurations
+        New-ADUser -Name $DisplayName `
+                   -SamAccountName $SAMAccountName `
+                   -UserPrincipalName $UserPrincipalName `
+                   -GivenName $User.FirstName `
+                   -Surname $User.LastName `
+                   -Title $User.JobTitle `
+                   -Department $User.Department `
+                   -Path $UserOUPath `
+                   -AccountPassword $SecurePassword `
+                   -ChangePasswordAtLogon $true `
+                   -Enabled $true
+                   
+        # Pipe the new employee account directly into their designated security group
+        Add-ADGroupMember -Identity $User.Group -Members $SAMAccountName
+        
+        Write-Host "Successfully provisioned account: $SAMAccountName ($DisplayName)" -ForegroundColor Green
+    } else {
+        Write-Host "Account $SAMAccountName already exists. Skipping." -ForegroundColor Yellow
+    }
+}
+
+```
+
