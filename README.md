@@ -243,10 +243,6 @@ $DomainDN = (Get-ADDomain).DistinguishedName
 $RootOUName = "Nexus_Enterprise"
 $RootOUPath = "OU=$RootOUName,$DomainDN"
 
-# Nested For Each loops will trigger creating and generating the regions along with said departments
-
-# Additionally, Dynamic Pathing will be used in more For Each loops looking for each Region/Department column through each line of the CSV file
-
 # Create if conditional of Top-Level Master Container if it does not exist
 if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$RootOUName'")) {
     New-ADOrganizationalUnit -Name $RootOUName -Path $DomainDN -Description "Master Enterprise Framework"
@@ -257,6 +253,10 @@ if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$RootOUName'")) {
 $Regions = @("USA", "Europe", "Asia")
 $AssetContainers = @("Computers", "Service Machines", "Servers", "Users")
 $Departments = @("HR", "IT", "Sales", "Finance", "Miscellaneous Employees")
+
+# Nested For Each loops will trigger creating and generating the regions along with said departments
+
+# Additionally, Dynamic Pathing will be used in more For Each loops looking for each Region/Department column through each line of the CSV file
 
 # Create Dynamic Infrastructure-as-Code Folder Generation as a For Each Loop
 foreach ($Region in $Regions) {
