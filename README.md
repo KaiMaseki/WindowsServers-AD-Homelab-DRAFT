@@ -225,68 +225,87 @@ In creating the CSV file, using `Headers` such as `FirstName, LastName, JobTitle
 The next step would be creating and implementing an automated PowerShell script. When I first learned how to use Active Directory, I was manually adding Organizational Units (OUs) and users. But this process is quite tedious. Someone suggested implementing a PowerShell script to me. So I thought of the conditions of the PowerShell script to automate this process. It would have to:
 
 1. Set up all the OUs and Sub-OUs for different countries of the fictional corporation `Nexus`, along with OUs such as `Computers`, `Service Machines`, `Servers`, and `Users`, which then would be divided into `HR`, `IT`, `Sales`, `Finance`, and `Miscellaneous Employees`
-2. Automate creating all 100 employees based on their name, department, position, and region
+2. Automate creating all 100 employees based on their `Name`, `Department`, `Position`, and `Region`
 3. Automate putting them all into their appropriate Sub-OUs for their departments
 4. Implement the condition of changing their password upon their first login 
 
-Since I am still learning about scripting, I had Google Gemini AI construct an automation script for me. I did however look at the code and wrote comments to help further my understanding of what the code is doing with my written comments in said code.
+Since I am unfamiliar on the language and syntax of PowerShell scripting, for the sake of this lab I had Google Gemini AI construct a PowerShell automation script for me. I did however look at the code and wrote comments to help further my understanding of what the code is doing with my written comments in said code.
 
 ```powershell
-# Master Active Directory Automation Script
-# Target: nexus.local
+# Advanced Multi-National Active Directory Provisioning Script
+# Target Domain: nexus.local
 
-# Import main functions and commands of Active Directory
+# Import all functions of Active Directory into PowerShell script for automated actions
 Import-Module ActiveDirectory
 
-# Search server for unique path names of domain
+# Establish baseline domain variables
 $DomainDN = (Get-ADDomain).DistinguishedName
 $RootOUName = "Nexus_Enterprise"
 $RootOUPath = "OU=$RootOUName,$DomainDN"
 
-# Safety check for Nexus_Enterprise duplicate folders. If it does not exist, create one. If it does, skip action
+# Nested For Each loops will trigger creating and generating the regions along with said departments
+
+# Additionally, Dynamic Pathing will be used in more For Each loops looking for each Region/Department column through each line of the CSV file
+
+# Create if conditional of Top-Level Master Container if it does not exist
 if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$RootOUName'")) {
-    New-ADOrganizationalUnit -Name $RootOUName -Path $DomainDN -Description "Root Corporate Container"
-    Write-Host "Created Root OU: $RootOUName" -ForegroundColor Green
+    New-ADOrganizationalUnit -Name $RootOUName -Path $DomainDN -Description "Master Enterprise Framework"
+    Write-Host "Created Root Enterprise Container." -ForegroundColor Green
 }
 
-# Create an array of sub-folders for the network
-$SubOUs = @("Corporate_Users", "Administrative_Accounts", "Security_Groups", "Corporate_Workstations")
+# Define all geographic regions and secondary asset containers as instructed in the prompt
+$Regions = @("USA", "Europe", "Asia")
+$AssetContainers = @("Computers", "Service Machines", "Servers", "Users")
+$Departments = @("HR", "IT", "Sales", "Finance", "Miscellaneous Employees")
 
-# Use For-Each Loop 
-foreach ($OU in $SubOUs) {
-    if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$OU'" -SearchBase $RootOUPath -SearchScope OneLevel)) {
-        New-ADOrganizationalUnit -Name $OU -Path $RootOUPath
-        Write-Host "Created Sub-OU: $OU" -ForegroundColor Green
+# Create Dynamic Infrastructure-as-Code Folder Generation as a For Each Loop
+foreach ($Region in $Regions) {
+    $RegionPath = "OU=$Region,$RootOUPath"
+    
+    # Generate Region OU
+    if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$Region'" -SearchBase $RootOUPath -SearchScope OneLevel)) {
+        New-ADOrganizationalUnit -Name $Region -Path $RootOUPath
+        Write-Host "Created Regional OU: $Region" -ForegroundColor Green
+    }
+    
+    # Generate baseline asset sub-folders inside each region
+    foreach ($Asset in $AssetContainers) {
+        $AssetPath = "OU=$Asset,$RegionPath"
+        if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$Asset'" -SearchBase $RegionPath -SearchScope OneLevel)) {
+            New-ADOrganizationalUnit -Name $Asset -Path $RegionPath
+            Write-Host "  -> Created Asset OU: $Asset inside $Region" -ForegroundColor Cyan
+        }
+        
+        # If asset folder is "Users", nest departmental sub-folders inside it
+        if ($Asset -eq "Users") {
+            foreach ($Dept in $Departments) {
+                if (-not (Get-ADOrganizationalUnit -Filter "Name -eq '$Dept'" -SearchBase $AssetPath -SearchScope OneLevel)) {
+                    New-ADOrganizationalUnit -Name $Dept -Path $AssetPath
+                    Write-Host "    --> Created Department OU: $Dept inside $Region Users" -ForegroundColor Yellow
+                }
+            }
+        }
     }
 }
 
-# Path definitions for target provisioning locations
-$UserOUPath = "OU=Corporate_Users,$RootOUPath"
-$GroupOUPath = "OU=Security_Groups,$RootOUPath"
-
-# Ingest and parse the mock corporate roster CSV data
+# Import corporate roster data sheet and initiate user injection pipeline
 $RosterPath = "C:\corporate_roster.csv"
 $Employees = Import-Csv -Path $RosterPath
 
-# Provisioning loop to build accounts dynamically
 foreach ($User in $Employees) {
-    # Generate unique corporate logon names (e.g., rsmith, edavis)
+    # Generate corporate SamAccountNames
     $SAMAccountName = ($User.FirstName.Substring(0,1) + $User.LastName).ToLower()
     $UserPrincipalName = "$SAMAccountName@nexus.local"
     $DisplayName = "$($User.LastName), $($User.FirstName)"
     
-    # Establish a default, standardized complex initial password string
-    $SecurePassword = ConvertTo-SecureString "P@ssw0rd123!" -AsPlainText -Force
+    # Construct target destination path based on user's specific region and department columns
+    $TargetOUPath = "OU=$($User.Department),OU=Users,OU=$($User.Region),$RootOUPath"
     
-    # Check if target Security Group exists; create it dynamically if missing
-    if (-not (Get-ADGroup -Filter "Name -eq '$($User.Group)'")) {
-        New-ADGroup -Name $User.Group -GroupScope Global -GroupCategory Security -Path $GroupOUPath
-        Write-Host "Created Global Security Group: $($User.Group)" -ForegroundColor Cyan
-    }
+    # Secure password string assignment as minimum default parameters
+    $SecurePassword = ConvertTo-SecureString "P@ssw0rd" -AsPlainText -Force
     
-    # Verify account uniqueness before executing creation commands
+    # Verify user profile uniqueness and enable a forced password change at start of login before running provisioning deployment
     if (-not (Get-ADUser -Filter "SamAccountName -eq '$SAMAccountName'")) {
-        # Provision the user account entity with enterprise configurations
         New-ADUser -Name $DisplayName `
                    -SamAccountName $SAMAccountName `
                    -UserPrincipalName $UserPrincipalName `
@@ -294,15 +313,12 @@ foreach ($User in $Employees) {
                    -Surname $User.LastName `
                    -Title $User.JobTitle `
                    -Department $User.Department `
-                   -Path $UserOUPath `
+                   -Path $TargetOUPath `
                    -AccountPassword $SecurePassword `
                    -ChangePasswordAtLogon $true `
                    -Enabled $true
                    
-        # Pipe the new employee account directly into their designated security group
-        Add-ADGroupMember -Identity $User.Group -Members $SAMAccountName
-        
-        Write-Host "Successfully provisioned account: $SAMAccountName ($DisplayName)" -ForegroundColor Green
+        Write-Host "Successfully provisioned employee: $SAMAccountName into $TargetOUPath" -ForegroundColor Green
     } else {
         Write-Host "Account $SAMAccountName already exists. Skipping." -ForegroundColor Yellow
     }
