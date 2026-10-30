@@ -292,6 +292,8 @@ foreach ($Region in $Regions) {
 $RosterPath = "C:\corporate_roster.csv"
 $Employees = Import-Csv -Path $RosterPath
 
+# A combination of a For Each loop and If conditional will generate the users, set the password, define their region and position, and force a password change upon login
+
 foreach ($User in $Employees) {
     # Generate corporate SamAccountNames
     $SAMAccountName = ($User.FirstName.Substring(0,1) + $User.LastName).ToLower()
