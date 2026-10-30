@@ -327,4 +327,17 @@ foreach ($User in $Employees) {
 }
 
 ```
+<details>
+  <summary> <h4> IMPLEMENTING THE AUTOMATION POWERSHELL SCRIPT </h4>  </summary>
+  1. Opened up PowerShell ISE and verified the code was pasted properly <br> <br> <img width="866" height="356" alt="image" src="https://github.com/user-attachments/assets/69b05c66-eca5-4268-9848-a8c93f7a74f5" />
+ <br>
+  2. Ran the PowerShell Script <br> <br> <img width="596" height="250" alt="image" src="https://github.com/user-attachments/assets/2cc43b0f-cb58-4a7b-b1cf-05ee8bbf47f5" />
+ <br> <br> <img width="623" height="246" alt="image" src="https://github.com/user-attachments/assets/6d8db1a0-61b0-4b72-b125-244f2ffe5362" />
+ <br> <br> <img width="623" height="253" alt="image" src="https://github.com/user-attachments/assets/4991d819-de35-42f3-b4f4-330f5c52e1d4" />
+ <br>
+
+  Through the use of PowerShell scripting automation, all OUs have been set up for the <code> Nexus Corporation </code> <br> <br> <img width="518" height="323" alt="image" src="https://github.com/user-attachments/assets/a32ea900-7f18-489e-886d-202ffe35932a" />
+ <br>
+</details>
+
 
