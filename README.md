@@ -10,6 +10,7 @@ The purpose of this project is to design, configure, and secure a resilient, mul
 - Demonstrate the corporate standard.
 - Using system architecture to integrate bulk PowerShell automation and user management.
 - Achieve a seamless workflow across distinct Organizational Units (OUs) via Powershell and Active Directory (AD).
+- Simulate real-world corporate scenarios
 - Using Group Policy to centrally enforce security rules and lock down user workstations.
 - Creating custom Group Policy settings to restrict risky permissions and secure the network from attackers.
 - Maintain infrastructure stability.
@@ -339,5 +340,18 @@ foreach ($User in $Employees) {
   Through the use of PowerShell scripting automation, all OUs have been set up for the <code> Nexus Corporation </code> <br> <br> <img width="518" height="323" alt="image" src="https://github.com/user-attachments/assets/a32ea900-7f18-489e-886d-202ffe35932a" />
  <br>
 </details>
+
+### SAVING THE SNAPSHOT OF PHASE 2 AS PART OF THE ROLLBACK PLAN
+
+To conclude Phase 2, I took a snapshot after the PowerShell script automated the user accounts and OUs 
+
+<img width="955" height="431" alt="image" src="https://github.com/user-attachments/assets/62fbe4a1-db61-4cef-99e3-10d5fff6958b" />
+
+## END OF PHASE 2
+
+## PHASE 3: WORKSTATION INTEGRATION AND DOMAIN JOINING
+
+This phase will focus on the `end-user client workstation node`. The goal is to integrate it into the centralized enterprise network set up in `VMWare Workstation Pro`. By deploying a `virtualized client machine`. It will then need to its manual network parameters to be configured to point directly to the primary `Domain Controller`. Once it can see the `Domain Controller`, it will then formally join the Domain and network. Thus establishing the communication pipeline required to execute `Active Directory User Management` and `Help Desk Ticketing Operations`.
+
 
 
