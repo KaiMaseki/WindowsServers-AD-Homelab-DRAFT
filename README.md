@@ -353,5 +353,20 @@ To conclude Phase 2, I took a snapshot after the PowerShell script automated the
 
 This phase will focus on the `end-user client workstation node`. The goal is to integrate it into the centralized enterprise network set up in `VMWare Workstation Pro`. By deploying a `virtualized client machine`. It will then need to its manual network parameters to be configured to point directly to the primary `Domain Controller`. Once it can see the `Domain Controller`, it will then formally join the Domain and network. Thus establishing the communication pipeline required to execute `Active Directory User Management` and `Help Desk Ticketing Operations`.
 
+<details>
+  <summary> <h4> INSTALLING THE CLIENT MACHINE </h4>  </summary>
 
+  1. Chose <code> Typical Installation </code> <br> <br> <img width="320" height="317" alt="image" src="https://github.com/user-attachments/assets/3ce26e8c-921c-4b93-89ea-c8be3a53a629" />
+ <br>
+  2. Chose <code> I will install the operating system later </code> <br> <br> <img width="323" height="317" alt="image" src="https://github.com/user-attachments/assets/aed5c37e-4c4a-4229-b231-8193ff210a04" />
+ <br>
+  3. Verified that the ISO being installed is Windows 11 <br> <br> <img width="329" height="318" alt="image" src="https://github.com/user-attachments/assets/ca075ccf-ebaa-476f-a76b-513f8d41f06c" />
+ <br>
+  4. Changed the client VM to <code> WINDOWS11CLIENT-1 </code> and ensured the proper location for the VM <br> <br> <img width="317" height="314" alt="image" src="https://github.com/user-attachments/assets/583f29bb-4695-4318-8b83-c7c2b3d4432f" />
+ <br>
+  5. Verified the encryption password for TPM is <code> P@ssw0rd </code> <br> <br> <img width="323" height="326" alt="image" src="https://github.com/user-attachments/assets/86800c1f-0392-47bb-a590-5429b94c75aa" />
+ <br>
+  6. Allocated maximum disk size to <code> 64GB </code> to the virtual HDD <br> <br> <img width="320" height="315" alt="image" src="https://github.com/user-attachments/assets/be37e8f3-3209-4ff2-aa55-94d7048b278b" />
+ <br>
+</details>
 
