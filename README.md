@@ -384,5 +384,41 @@ This phase will focus on the `end-user client workstation node`. The goal is to 
  <br>
  12. Turned off all optional features <br> <br> <img width="512" height="374" alt="image" src="https://github.com/user-attachments/assets/ae10eb37-2da3-49ed-8d20-ec9557baaa38" />
  <br>
+ 13. Installed <code> VMware Tools </code> to bring native resolution to the VM <br> <br> <img width="956" height="434" alt="image" src="https://github.com/user-attachments/assets/6bd0477e-b7ee-4e0e-b9d7-145c97cc0237" />
+ <br>
+The client machine is now installed
 </details>
+
+### CONFIGURING THE STATIC IP AND DNS
+
+The `IP address` and `DNS` has to be configured to be `static`. The `DNS` will be configured to be same as the `Domain Controller Static IP`
+
+<img width="427" height="311" alt="image" src="https://github.com/user-attachments/assets/76b1c532-7f3e-4a09-b3a9-4c67241f0b4d" />
+
+#### ISSUE
+
+When trying to verify if `CLIENT-01` could see the network on the `Domain Controller` it was timing out when using the command `nslookup nexus.local`
+
+<img width="548" height="327" alt="image" src="https://github.com/user-attachments/assets/b4e4c112-9bbd-4cc7-97ed-3e244fa4382a" />
+
+#### RESOLUTION
+
+To resolve the issue, I looked into adding an inbound rule for the Firewall
+
+<details>
+  <summary> <h4> RESOLVING THE ISSUE </h4>  </summary>
+  1. Opened up <code> Windows Firewall </code> <br> <br> <img width="669" height="386" alt="image" src="https://github.com/user-attachments/assets/9212422e-bcc4-4217-b03c-875bd77da766" />
+ <br>
+  2. Went to <code> Inbound Rules </code> and ensured <code> IPv4 ICMP (Echo Request-In </code> was checked
+</details>
+
+Now to verify if the server can be reached, the `ping` command is tested on the IP address `192.168.10.10`
+
+<img width="551" height="313" alt="image" src="https://github.com/user-attachments/assets/471bec7d-b9d7-4530-9257-f35bf4d326bb" />
+
+And to verify the server can be reached, I used the command `nslookup nexus.local`
+
+<img width="958" height="451" alt="image" src="https://github.com/user-attachments/assets/343769d3-3290-4ee3-b4b9-191345d82716" />
+
+The `DNS Request` timed out, because there is no `Reverse Lookup Zone` for the `Server's IP Address`, but does not really matter for the lab
 
