@@ -351,7 +351,7 @@ To conclude Phase 2, I took a snapshot after the PowerShell script automated the
 
 ## PHASE 3: WORKSTATION INTEGRATION AND DOMAIN JOINING
 
-This phase will focus on the `end-user client workstation node`. The goal is to integrate it into the centralized enterprise network set up in `VMWare Workstation Pro`. By deploying a `virtualized client machine`. It will then need to its manual network parameters to be configured to point directly to the primary `Domain Controller`. Once it can see the `Domain Controller`, it will then formally join the Domain and network. Thus establishing the communication pipeline required to execute `Active Directory User Management` and `Help Desk Ticketing Operations`. The client machine will also have minimal resources so as not
+This phase will focus on the `end-user client workstation node`. The goal is to integrate it into the centralized enterprise network set up in `VMWare Workstation Pro`. By deploying a `virtualized client machine`. It will then need to its manual network parameters to be configured to point directly to the primary `Domain Controller`. Once it can see the `Domain Controller`, it will then formally join the Domain and network. Thus establishing the communication pipeline required to execute `Active Directory User Management` and `Help Desk Ticketing Operations`. The client machine will also have minimal resources since it does not need as many for its operations.
 
 <details>
   <summary> <h4> INSTALLING THE CLIENT MACHINE </h4>  </summary>
@@ -372,6 +372,17 @@ This phase will focus on the `end-user client workstation node`. The goal is to 
  <br>
 
  The client VM has now been configured <br> <br> <img width="949" height="411" alt="image" src="https://github.com/user-attachments/assets/d6a629de-ccda-434f-a81b-60fc1fa1bb3f" />
+ <br>
+
+ 8. Installed <code> Windows 11 Evaluation Edition </code> and started configuration <br> <br> <img width="513" height="386" alt="image" src="https://github.com/user-attachments/assets/95b88000-6041-4416-ad60-481af3e139b0" />
+ <br>
+ 9. Named the workstation <code> <img width="513" height="386" alt="image" src="https://github.com/user-attachments/assets/6108d9e4-0351-40da-aa44-d002d256b23f" />
+ </code>
+ 10. set the password as <code> password </code> for the sake of simplicity for this lab <br> <br> <img width="509" height="377" alt="image" src="https://github.com/user-attachments/assets/005d8947-203e-4b56-b92c-278e272a3cc0" />
+ <br>
+ 11. Chose the number <code> 1 </code> as the answer for the security questions <br> <br> <img width="509" height="375" alt="image" src="https://github.com/user-attachments/assets/d75a2c1f-ca92-41e9-8822-07d461322475" />
+ <br>
+ 12. Turned off all optional features <br> <br> <img width="512" height="374" alt="image" src="https://github.com/user-attachments/assets/ae10eb37-2da3-49ed-8d20-ec9557baaa38" />
  <br>
 </details>
 
