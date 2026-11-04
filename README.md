@@ -422,3 +422,92 @@ And to verify the server can be reached, I used the command `nslookup nexus.loca
 
 The `DNS Request` timed out, because there is no `Reverse Lookup Zone` for the `Server's IP Address`, but does not really matter for the lab
 
+### JOINING THE CLIENT MACHINE TO THE DOMAIN NETWORK
+
+Now that the the Client Machine has been verified to detect the domain, the next step is to join `CLIENT-01` to the `Domain Network`
+
+<details>
+  <summary> <h4> JOINING THE CLIENT MACHINE TO THE DOMAIN NETWORK </h4>  </summary>
+  1. Pressed <code> Windows Key + R </code>, opened up <code> Run </code> and typed <code> sysdm.pl </code>
+  2. Opened up <code> System Properties </code> <br> <br> <img width="212" height="237" alt="image" src="https://github.com/user-attachments/assets/be1a61a3-02e6-439d-afb0-0f98a2f901fc" />
+ <br>
+  3. Clicked on <code> Change </code> <br> <br> <img width="379" height="246" alt="image" src="https://github.com/user-attachments/assets/48ecf93c-7a93-46d8-9d6f-984dd1cf97fd" />
+ <br>
+  4. Changed the option to <code> Domain </code> and entered <code> nexus.local </code> <br> <br> <img width="398" height="248" alt="image" src="https://github.com/user-attachments/assets/45d1e7c0-6157-4836-8981-c95f86a45913" />
+ <br>
+  5. <code> ISSUE </code4> an error popped up when trying to enter the domain <br> <br> <img width="378" height="260" alt="image" src="https://github.com/user-attachments/assets/389f7dd2-01ed-4ff6-bd92-ff511d69e26e" />
+ <br>
+  6. <code> RESOLUTION </code> the domain controller VM was paused, which caused the issue. Turned it back on and it fixed the issue <br> <br> <img width="800" height="367" alt="image" src="https://github.com/user-attachments/assets/cd3776a9-9970-4fde-844d-ff987bfb79c8" />
+ <br>
+  7. Entered the <code> username </code> and <code> password </code> <br> <br> <img width="728" height="334" alt="image" src="https://github.com/user-attachments/assets/0197a72c-6292-4543-947a-a3f9e714682a" />
+ <br>
+  The client machine is now onto the domain and has a welcome message <br> <br> <img width="797" height="380" alt="image" src="https://github.com/user-attachments/assets/112a5015-4e70-405d-839a-97b3ebfd52a8" />
+ <br>
+</details>
+
+`CLIENT-01` is now joined onto the network
+
+<img width="959" height="452" alt="image" src="https://github.com/user-attachments/assets/4afdef62-e7c4-4905-8544-1e2ce0efd958" />
+
+`NOTE:` When logging in, I had to login as `NEXUS\administrator` and would log into `CLIENT-01` 
+
+Now I am logged in as the `Administrator` of `NEXUS.local`
+
+<img width="957" height="453" alt="image" src="https://github.com/user-attachments/assets/d258221c-940a-438e-b6cb-3d9b1f57701b" />
+
+`CLIENT-01` is also shown onto the `Computers` side of `ACTIVEDIRECTORY-DC01`
+
+<img width="957" height="433" alt="image" src="https://github.com/user-attachments/assets/526100ce-6a58-4f0d-a59b-8e8497917f29" />
+
+### MAKING USER ACCOUNTS AND A STRUCTURED ORGANIZATIONAL UNIT
+
+The next thing is to create some `Standard User Accounts` for which `CLIENT-01` can log into to simulate some employees. I will also make a `Structured Organizational Unit` for the `IT Staff` and a `Network Administrator` account for some of the `IT Staff`
+
+<details>
+  <summary> <h4> MAKING STANDARD USER ACCOUNTS AND A STRUCTURED ORGANIZATIONAL UNIT </h4>  </summary>
+  1. Created <code> New Organizational Unit </code> called <code> Nexus Users </code> <br> <br> <img width="518" height="323" alt="image" src="https://github.com/user-attachments/assets/cd480c05-b4a3-4168-af7c-45c749a5c3e1" />
+ <br>
+  2. Created <code> New Organizational Unit </code> called <code> IT Staff </code> <br> <br> <img width="528" height="344" alt="image" src="https://github.com/user-attachments/assets/c8c2c696-84d3-4417-a85c-f0beea00a5ca" />
+ <br>
+  3. Created <code> New Organizational Unit  </code> called <code> Standard Employees </code> <br> <br> <img width="527" height="339" alt="image" src="https://github.com/user-attachments/assets/7490d74e-54c9-487b-89b8-e01e147870e7" />
+ <br>
+  4. I took <code> David Taylor </code> from the <code> US IT Department </code> as he will be one of the <code> IT Staff </code> with administrative privileges <br> <br> <img width="542" height="379" alt="image" src="https://github.com/user-attachments/assets/99fc8099-c3d0-42eb-b9ea-21537186ecee" />
+ <br>
+  5. Added <code> David Taylor </code> to the group <code> Domain Admins </code> to make him a senior <code> Network Administrator </code> <br> <br> <img width="586" height="346" alt="image" src="https://github.com/user-attachments/assets/b2aeb5e5-7523-4b7f-9e5d-9096d206e9c6" />
+ <br>
+  6. Verified <code> David Taylor's </code> login information <br> <br> <img width="563" height="368" alt="image" src="https://github.com/user-attachments/assets/f283b445-2094-4092-a342-c33bdd31f860" />
+ <br>
+  7. Logged in and verified <code> the user password must be changed at login </code> <br> <br> <img width="958" height="406" alt="image" src="https://github.com/user-attachments/assets/d12d496c-0b86-4e44-bbf7-765da25df93c" />
+ <br>
+  8. Changed the password to <code> P@ssw0rd123 </code> for simplicity's sake for the lab. Otherwise I would have had it changed to a more complex password adhering to <code> Password Complexity Protocols </code>
+
+  <code> David Taylor's </code> user account has been created on <code> CLIENT-01 </code> <br> <br> <img width="954" height="431" alt="image" src="https://github.com/user-attachments/assets/b229137b-ae38-43d0-ad6e-209f40d4d382" />
+ <br>
+
+ The next thing to do is to test out a <code> Standard User Account </code>. For this, I will use the employee <code> Aaron English </code> from the <code> USA Finance Department </code>
+
+ 1. Verified <code> Aaron English's </code> login information <br> <br> <img width="268" height="348" alt="image" src="https://github.com/user-attachments/assets/57dc9070-6c5a-4cca-a295-46902203a688" />
+ <br>
+ 2. The password must be changed, so again it is set to <code> P@ssw0rd123 </code> for simplicity <br> <br> <img width="258" height="368" alt="image" src="https://github.com/user-attachments/assets/93dca4c3-ccc4-4f2b-964b-19b54009d54f" />
+ <br>
+<code> Aaron Taylor's User Account </code> has been created as shown here <br> <br> <img width="957" height="432" alt="image" src="https://github.com/user-attachments/assets/7c92b59d-1658-427c-bee3-a16cf0e389b7" />
+ <br> 
+</details>
+
+ To verify that `Aaron Taylor's User Account` has limited access, the `UAC` appears for `Changing Network Connections` 
+ 
+ <img width="952" height="422" alt="image" src="https://github.com/user-attachments/assets/8565871d-9cd2-4ed2-9b8c-fe441b85705e" />
+
+ ### MAKING THE SNAPSHOTS FOR PHASE 3
+
+ The final step is to make a `Snapshot` for both `ACTIVEDIRECTORY-DC01` and `CLIENT-01`
+
+ #### ACTIVEDIRECTORY-DC01 SNAPSHOT
+
+ <img width="956" height="452" alt="image" src="https://github.com/user-attachments/assets/d3cd7705-0961-4ebb-a596-29288fec86f9" />
+
+ #### CLIENT-01 SNAPSHOT
+
+ <img width="958" height="458" alt="image" src="https://github.com/user-attachments/assets/2f79183c-9fb3-46ca-aa90-f4759bb2062c" />
+
+ ## END OF PHASE 3
