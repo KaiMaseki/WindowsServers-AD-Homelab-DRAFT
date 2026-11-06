@@ -556,3 +556,192 @@ Changed the <code> Account Lockout Policy </code> to the following:
 
 </details>
  
+### CORPORATE DESKTOP ENVIRONMENT POLICY
+
+<details>
+  <summary> <h4> CORPORATE DESKTOP ENVIRONMENT POLICY </h4>  </summary>
+
+  1. Created new GPO called <code> GPO_CORPORATE_DESKTOP </code> under <code> Group Policy Objects </code> <br> <br> <img width="473" height="330" alt="image" src="https://github.com/user-attachments/assets/5de8a43a-12f0-4e0d-bc94-4ee62e30afb2" />
+ <br>
+  2. Went to <code>  </code> <br> <br> <img width="579" height="356" alt="image" src="https://github.com/user-attachments/assets/04632a0f-3649-4458-8bb7-3eb05a8fe656" />
+ <br>
+  3. Set <code> Desktop Wallpaper </code> to <enabled> , <code> Wallpaper Style </code> to <code> Fill </code> and <code> Name </code> to <code> Nexus </code>. Since this is a lab, I am leaving it to the default wallpaper <br> <br> <img width="428" height="384" alt="image" src="https://github.com/user-attachments/assets/1a50d040-65d4-4224-b8c4-8c86e6b014ea" />
+ <br>
+  4. Went to <code> User Configuration > Policies > Administrative Templates > Desktop </code> and set <code> Hide Internet Explorer </code> to <code> Enabled </code> <br> <br> <img width="599" height="375" alt="image" src="https://github.com/user-attachments/assets/bc8cb891-6d4d-4539-acc9-1f71b1123a86" />
+ <br>
+</details>
+
+### CONTROL PANEL RESTRICTION POLICY
+
+<details>
+  <summary> <h4> CONTROL PANEL RESTRICTION POLICY </h4>  </summary>
+  1. Created a new GPO under <code> Group Policy Objects </code> called <code> GPO_RESTRICT_CONTROLPANEL </code> <br> <br> <img width="476" height="335" alt="image" src="https://github.com/user-attachments/assets/37d8fd85-9234-4c49-b1a6-4be343dfb6e0" />
+ <br>
+  2. Went to <code> User Configuration > Policies > Administrative Templates > Control Panel </code> <br> <br> <img width="581" height="355" alt="image" src="https://github.com/user-attachments/assets/b7bab2aa-3fbd-4291-be9b-4c82c7f44e0f" />
+ <br>
+  3. Set <code> Prohibit access to Control Panel and PC Settings </code> to <code> Enabled </code> <br> <br> <img width="425" height="389" alt="image" src="https://github.com/user-attachments/assets/07fc0eb1-5dca-4ab7-92a1-f82e808ead80" />
+ <br>
+</details>
+
+### DISABLE USB STORAGE POLICY
+
+<details>
+  <summary> <h4> DISABLE USB STORAGE POLICY </h4>  </summary>
+  1. Created a new GPO under <code> Group Policy Objects </code> called <code> GPO_DISABLE_USB_STORAGE </code> <br> <br> <img width="470" height="325" alt="image" src="https://github.com/user-attachments/assets/51a7c5d7-12d5-43f6-a43a-2f7bfbd8498c" />
+ <br>
+  2. Went to <code> Computer Configuration > Policies > Administrative Templates > System > Removable Storage Access. </code> <br> <br> <img width="653" height="356" alt="image" src="https://github.com/user-attachments/assets/3592ed68-de1b-4cf8-82ae-b9f3685f9594" />
+ <br>
+  3. Set <code> All Removable Storage classes: Deny all access </code> to <code> Enabled </code> <br> <br> <img width="437" height="394" alt="image" src="https://github.com/user-attachments/assets/5ee95395-83d6-4ffd-bd15-3b6066953d0f" />
+ <br>
+</details>
+
+### LINKING GPOS
+
+Since most of the employees will be under `Standard Employees`, I decided to link the GPOs I created to that particular OU
+
+<img width="760" height="340" alt="image" src="https://github.com/user-attachments/assets/dd95d7ff-b23b-4e23-a447-cfc4b1cb44d7" />
+
+<img width="148" height="59" alt="image" src="https://github.com/user-attachments/assets/e27a5230-646b-436c-a895-d3b6495db522" />
+
+I also had to ask AI to make a new PowerShell Automation Script and made a new CSV called `standard_employees.csv`
+
+<img width="713" height="286" alt="image" src="https://github.com/user-attachments/assets/b0e5f64c-e191-4fac-8958-5eb2eb3ac10d" />
+
+This PowerShell Script written by Google Gemini should automate the users into `Standard Employees`
+
+```powershell
+Import-Module ActiveDirectory
+
+# Target organizational mapping parameters
+$TargetOU = "OU=Standard Employees,DC=nexus,DC=local"
+$CSVPath  = "C:\standard_employees.csv"
+
+# Verify CSV data path availability
+if (-not (Test-Path $CSVPath)) {
+    Write-Error "Data file not found at $CSVPath. Please make sure the file exists."
+    return
+}
+
+# Import roster
+$Employees = Import-Csv -Path $CSVPath
+
+foreach ($Employee in $Employees) {
+    # Generate unified enterprise usernames (First Initial + Last Name) -> clean lowercase strings
+    $FirstInitial = $Employee.FirstName.Substring(0,1).ToLower()
+    $LastNameClean = $Employee.LastName.Replace(" ","").ToLower()
+    $Username = "$FirstInitial$LastNameClean"
+    
+    # Handle matching username collisions gracefully inside AD
+    $Count = 1
+    $BaseUsername = $Username
+    while (Get-ADUser -Filter "SamAccountName -eq '$Username'") {
+        $Username = "$BaseUsername$Count"
+        $Count++
+    }
+    
+    # Establish a default login password that complies with your new complex policy
+    $SecurePassword = ConvertTo-SecureString "NexusEmp2026!" -AsPlainText -Force
+    
+    # Construct corporate profile params
+    $UserParams = @{
+        Name                  = "$($Employee.FirstName) $($Employee.LastName)"
+        SamAccountName        = $Username
+        UserPrincipalName     = "$Username@nexus.local"
+        GivenName             = $Employee.FirstName
+        Surname               = $Employee.LastName
+        Department            = $Employee.Department
+        Title                 = $Employee.JobTitle
+        Path                  = $TargetOU
+        AccountPassword       = $SecurePassword
+        ChangePasswordAtLogon = $true
+        Enabled               = $true
+    }
+    
+    try {
+        # Provision the user account
+        New-ADUser @UserParams
+        Write-Host "Successfully provisioned: $Username ($($Employee.FirstName) $($Employee.LastName)) -> Standard Employees OU" -ForegroundColor Green
+    }
+    catch {
+        Write-Host "Failed to provision user entry: $($Employee.FirstName) $($Employee.LastName). Reason: $_" -ForegroundColor Red
+    }
+}
+```
+The PowerShell script had a successful completion
+
+<img width="849" height="353" alt="image" src="https://github.com/user-attachments/assets/0f777bfb-bb9b-4c35-b693-88fb043b7894" />
+
+And with it, all lower Nexus Employees are sorted under `Standard Employees`
+
+<img width="536" height="335" alt="image" src="https://github.com/user-attachments/assets/4b7f5c5a-01af-42dd-8f15-541fe8ff33cb" />
+
+I also made sure to do a manual GPO forced updated for the changes to take effect
+
+<img width="954" height="413" alt="image" src="https://github.com/user-attachments/assets/349ac679-676b-49c2-a3bf-2f15722ca7d6" />
+
+### VERFIFYING NEW CORPORATE POLICIES
+
+Now that the GPOs and Corporate Policies have been set, I verified that they had taken effect by testing it under the employee `Aaron English` once more.
+
+On Aaron's login, I made sure to do a `Forced Group Policy Update`
+
+<img width="596" height="329" alt="image" src="https://github.com/user-attachments/assets/3c219a99-f279-4fea-894d-68e093b9238d" />
+
+#### ISSUE
+
+I ended up making a mistake somewhere along the way and Aaron was still able to open up `Control Panel`
+
+<img width="946" height="407" alt="image" src="https://github.com/user-attachments/assets/73809efb-6a95-4a00-b1a5-109dc861b54e" />
+
+#### RESOLUTION
+
+To fix this issue, I did some research and it turned out the GPOs were being applied to a level below. Instead of being on `Standard Employees`, it should be on `Nexus Enterprise`.
+
+I moved all `IT` roles to the `IT Staff` OU so the GPO restrictions would not affect them
+
+<img width="520" height="334" alt="image" src="https://github.com/user-attachments/assets/e560c687-aa84-43c7-b816-fd7372e3b177" />
+
+I then linked the GPOs created to `Nexus Enterprise` to ensure all users would have the same restrictions save the IT Staff, would have the same restrictions
+
+<img width="736" height="329" alt="image" src="https://github.com/user-attachments/assets/a1e381e0-314e-46e2-a0dd-737925f2984d" />
+
+I then did a `Forced GP Update` on `DC-01` and `CLIENT-01`
+
+<img width="946" height="414" alt="image" src="https://github.com/user-attachments/assets/4a6eefff-7bbd-4c25-a8c8-3d8814f96cff" />
+
+<img width="950" height="432" alt="image" src="https://github.com/user-attachments/assets/1b3d87b6-ab5d-45f6-8f63-f835f1699e22" />
+
+After relogging in to Aaron's account, he no longer has access to the `Control Panel`, and the `Desktop Wallpaper` is black
+
+<img width="955" height="440" alt="image" src="https://github.com/user-attachments/assets/e3d095c1-1196-4230-8792-2b587600f570" />
+
+This verifies that the appropriate GPOs have been applied. To check if the password policy and PowerShell script has been applied, I will demonstrate with `Alan Daniel's` account
+
+<img width="251" height="344" alt="image" src="https://github.com/user-attachments/assets/a0be9561-4585-4989-bcc0-e275af6f4a65" />
+
+Alan logs in with his temporary password `NexusEmp2026!`
+
+<img width="927" height="404" alt="image" src="https://github.com/user-attachments/assets/acc63219-5fcc-4f91-b5fd-ed5f6a43d59c" />
+
+Alan is then told to change his password
+
+<img width="766" height="366" alt="image" src="https://github.com/user-attachments/assets/be7e72ca-bfbd-41ce-b7f6-f26c5d9706f9" />
+
+The password is set to `nexus_EMP2026@` for simplicity of the lab and to meet the minimum requirements of the GPO
+
+<img width="587" height="356" alt="image" src="https://github.com/user-attachments/assets/47828876-13c9-47d3-bd41-0eed4a0c4262" />
+
+Alan's login shows the same restrictions
+
+<img width="956" height="431" alt="image" src="https://github.com/user-attachments/assets/579a0375-10ac-4e86-8369-dac10136aad3" />
+
+To test the `Account Lockout` Policy, I tested it on Aaron's account
+
+<img width="941" height="405" alt="image" src="https://github.com/user-attachments/assets/008af83f-7b76-414b-993e-949640071aa6" />
+
+I mis-inputted the password 5 times, and the lockout timer began
+
+<img width="861" height="368" alt="image" src="https://github.com/user-attachments/assets/644a3e0c-f8f5-4c59-ab72-65a51549ecc8" />
+
+All GPO Restrictions have been implemented for the `Standard Employees` of `Nexus Enterprise`
+
