@@ -511,3 +511,48 @@ The next thing is to create some `Standard User Accounts` for which `CLIENT-01` 
  <img width="958" height="458" alt="image" src="https://github.com/user-attachments/assets/2f79183c-9fb3-46ca-aa90-f4759bb2062c" />
 
  ## END OF PHASE 3
+
+ ## PHASE 4: GROUP POLICIES, SCENARIOS, AND SUPPORT TICKETS
+
+ ### PREREQUISITES: GROUP POLICIES
+
+ Now that `CLIENT-01` has been joined to the network and there are different `User Accounts` for the Client Workstations, the next thing is to establish `Group Policy Objects` (GPOs) to ensure that there are basic restrictions and secure limitations for the Nexus Employees.
+
+### DEFAULT DOMAIN POLICY MODIFICATION
+
+<details>
+  <summary> <h4> DEFAULT DOMAIN POLICY MODIFICATION </h4>  </summary>
+1. Opened up <code> Group Policy Management </code> <br> <br> <img width="956" height="434" alt="image" src="https://github.com/user-attachments/assets/61891ef7-05fe-48aa-92eb-9773d2ef8027" />
+ <br>
+2. Opened up <code> Default Domain Policy </code> <br> <br> <img width="953" height="431" alt="image" src="https://github.com/user-attachments/assets/fd0ced7d-1c54-4323-83ad-3ee74d5087d4" />
+ <br>
+
+<h4> PASSWORD POLICY </h4>
+
+Went to <code> Password Policy </code> via <code> Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies </code> <br> <br> <img width="502" height="358" alt="image" src="https://github.com/user-attachments/assets/ce965323-4fd5-4e1f-92ab-b174cea3ef81" />
+ <br>
+
+Changed the following:
+
+<ul>
+<li><code> Minimum password length </code> to <code> 12 characters </code> </li>
+<li><code> Password must meet complexity requirements </code> set to <code> Enabled </code> </li>
+<li><code> Enforce password history </code> set to <code> 24 passwords remembered </code> </li>  
+</ul>
+
+<img width="492" height="352" alt="image" src="https://github.com/user-attachments/assets/426fe59f-7812-4758-8efc-4fbf06bed221" />
+
+<h4> ACCOUNT LOCKOUT POLICY </h4>
+
+Changed the <code> Account Lockout Policy </code> to the following:
+
+<ul>
+<li><code> Account lockout threshold </code> set to <code> 5 invalid logon attempts </code> </li>
+<li><code> Account lockout duration </code> set to <code> 30 minutes </code> </li>
+<li><code> Reset account lockout counter after </code> set to <code> 30 minutes </code> </li>  
+</ul>
+
+<img width="544" height="352" alt="image" src="https://github.com/user-attachments/assets/32c9a515-c4ef-4df1-85ee-9626618174bb" />
+
+</details>
+ 
