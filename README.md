@@ -759,14 +759,18 @@ The rest of Phase 4 will now be a list of working through scenarios that could h
 
 **SCENARIO:** ***An active employee's domain account has been locked out after multiple failed login attempts following a mandatory company-wide password expiration cycle. The user is unable to access their workstation and requires an administrative password reset, unlock, and immediate policy enforcement to align with enterprise security standard GPO_PasswordComplex on the nexus.local domain controller.***
 
-**USER CASE:** ***Alan Vance, a staff member in the Finance department, is calling the help desk on a Monday morning. He reports that his old password (NexusEmp2026!) is no longer being accepted by the system, and his account is now locked out. He needs to log in immediately to process end-of-month financial reports but is confused by the complexity prompts.***
+**USER CASE:** ***Alexander Alvarado, a staff member in the Finance department, is calling the help desk on a Monday morning. He reports that his old password (NexusEmp2026!) is no longer being accepted by the system, and his account is now locked out. He needs to log in immediately to process end-of-month financial reports but is confused by the complexity prompts.***
+
+<img width="929" height="400" alt="image" src="https://github.com/user-attachments/assets/2acb12d7-d6b0-4265-b390-79e5a509b266" />
+
+<img width="725" height="322" alt="image" src="https://github.com/user-attachments/assets/cfc38416-9be8-44e9-9a09-54513621cc69" />
 
 **SUPPORT TICKET**
 
 ====================================================================================
 
 TICKET ID: INC-2026-08942                                  PRIORITY: Medium
-STATUS: Open                                               CATEGORY: Identity Mgmt
+STATUS: OPEN                                               CATEGORY: Identity Mgmt
 ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
 
 ====================================================================================
@@ -774,7 +778,7 @@ ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Direct
 SUBJECT: User Account Locked Out / Password Expiration Override Required
 
 DESCRIPTION:
-User 'Alan Vance' (sAMAccountName: avance) reports a total login block on 
+User 'Alexander Alvarado' (sAMAccountName: aalvarado) reports a total login block on 
 workstation FIN-WS-042. User states he attempted to use his previous password 
 'NexusEmp2026!' multiple times, triggering an account lockout. 
 
@@ -795,5 +799,46 @@ CONSTRAINTS:
 <details>
   <summary> <h4> RESOLUTION </h4>  </summary>
 
-  1. 
+  1. On <code> DC-01 </code>, opened up <code> Active Directory Users and Computers </code> <br> <br> <img width="957" height="419" alt="image" src="https://github.com/user-attachments/assets/34d106a3-276c-41b6-a4b0-6f4a8126e9cc" />
+ <br>
+  2. Went to <code> nexus.local > USA > Users > Finance </code> and found <code> Alexander Alvarado's User Profile </code> <br> <br> <img width="528" height="327" alt="image" src="https://github.com/user-attachments/assets/742e351b-b154-42bd-aabc-9cafc73be439" />
+ <br>
+  3. Right-clicked and went to <code> Properties </code> <br> <br> <img width="260" height="334" alt="image" src="https://github.com/user-attachments/assets/e9aad78e-cac8-4260-ab7c-b2a86abce6f8" />
+ <br>
+  4. Went to <code> Account </code> <br> <br> <img width="262" height="340" alt="image" src="https://github.com/user-attachments/assets/5d6d4999-c246-4f48-8798-f1d34254ddd1" />
+ <br>
+  5. Clicked on <code> Unlock account. This account is currently locket out on this Active Directory Domain Controller </code> and hit <code> Apply </code> <br> <br> <img width="259" height="339" alt="image" src="https://github.com/user-attachments/assets/ec28bf0f-d460-4201-916c-aa50df5877a1" />
+ <br>
+  6. Checked <code> User must change password at next logon </code> and hit <code> Apply </code> <br> <br> <img width="263" height="341" alt="image" src="https://github.com/user-attachments/assets/b09a6d2f-922c-4eb0-ae74-d8f5106d4314" />
+ <br>
+  7. Right clicked on <code> Alexander Alvarado's User Name </code> and hit <code> Reset Password </code>. Then changed the temporary password to <code> NEXUSEMP2026!a </code> to make it simple to remember and since it will be changed <br> <br> <img width="518" height="340" alt="image" src="https://github.com/user-attachments/assets/be338e2f-6151-487a-93ad-8c32f93cf50b" />
+ <br>
+  Alexander's user profile has been unlocked and the password has been changed <br> <br> <img width="527" height="340" alt="image" src="https://github.com/user-attachments/assets/7359c08a-e1f5-4a4c-8f20-692d7a79eb4b" /> <br>
 </details>
+
+### VERIFICATION
+
+*Alexander Alvarado is now instructed to login into his account. He is prompted to enter a new password*
+
+<img width="937" height="375" alt="image" src="https://github.com/user-attachments/assets/4c8e676b-536f-4cee-ae81-37f1ba28edc0" />
+
+*He then changes to his new password, which for this scenario is `NEWPASSWORD_Example`*
+
+<img width="936" height="396" alt="image" src="https://github.com/user-attachments/assets/b029746a-0db8-42e9-aafb-892f594ae929" />
+
+*The password change is successful*
+
+<img width="946" height="383" alt="image" src="https://github.com/user-attachments/assets/4fdf3980-672a-4867-a4e2-e7a23080c620" />
+
+*Alexander now has access to his account once more*
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-08942                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: Identity Mgmt
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
+
+====================================================================================
+
