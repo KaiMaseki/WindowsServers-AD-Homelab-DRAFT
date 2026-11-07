@@ -745,3 +745,55 @@ I mis-inputted the password 5 times, and the lockout timer began
 
 All GPO Restrictions have been implemented for the `Standard Employees` of `Nexus Enterprise`
 
+### ENTERPRISE SCENARIOS, USER CASES, & SUPPORT TICKETS
+
+The rest of Phase 4 will now be a list of working through scenarios that could happen in Corporate, user cases, and support tickets to demonstrate my competency and proficiency in not only `Windows Active Directory`, but in an `Enterprise Server`. They will be broken down into the following Categories:
+
+- Tier 1 Help-Desk
+- Tier 2 Help-Desk/System Administration
+- Capstones for Senior Help-Desk/System Administration
+
+### TIER 1: JUNIOR HELP DESK SCENARIOS
+
+### SCENARIO 1: PASSWORD RESET & POLICY ENFORCEMENT
+
+**SCENARIO:** ***An active employee's domain account has been locked out after multiple failed login attempts following a mandatory company-wide password expiration cycle. The user is unable to access their workstation and requires an administrative password reset, unlock, and immediate policy enforcement to align with enterprise security standard GPO_PasswordComplex on the nexus.local domain controller.***
+
+**USER CASE:** ***Alan Vance, a staff member in the Finance department, is calling the help desk on a Monday morning. He reports that his old password (NexusEmp2026!) is no longer being accepted by the system, and his account is now locked out. He needs to log in immediately to process end-of-month financial reports but is confused by the complexity prompts.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-08942                                  PRIORITY: Medium
+STATUS: Open                                               CATEGORY: Identity Mgmt
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: User Account Locked Out / Password Expiration Override Required
+
+DESCRIPTION:
+User 'Alan Vance' (sAMAccountName: avance) reports a total login block on 
+workstation FIN-WS-042. User states he attempted to use his previous password 
+'NexusEmp2026!' multiple times, triggering an account lockout. 
+
+Investigation confirms the account reached the 5-attempt threshold defined by the 
+Default Domain Policy GPO. Furthermore, the account is flagged for mandatory 
+password expiration. Tier 1 technician must manually unlock the account, set a 
+temporary temporary string, and enforce a mandatory change at next logon to transition 
+the user to the new complex standard: 'nexus_EMP2026@'.
+
+CONSTRAINTS:
+- Must maintain Active Directory account integrity.
+- Account lockout flag must be cleared before the user attempts a new login.
+- Must ensure alignment with complexity requirements (uppercase, lowercase, 
+  numbers, and special characters).
+  
+==========================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+
+  1. 
+</details>
