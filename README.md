@@ -755,7 +755,7 @@ The rest of Phase 4 will now be a list of working through scenarios that could h
 
 ### TIER 1: JUNIOR HELP DESK SCENARIOS
 
-### SCENARIO 1: PASSWORD RESET & POLICY ENFORCEMENT
+### SCENARIO 1: ACCOUNT LOCKOUT, PASSWORD RESET & POLICY ENFORCEMENT
 
 **SCENARIO:** ***An active employee's domain account has been locked out after multiple failed login attempts following a mandatory company-wide password expiration cycle. The user is unable to access their workstation and requires an administrative password reset, unlock, and immediate policy enforcement to align with enterprise security standard GPO_PasswordComplex on the nexus.local domain controller.***
 
@@ -841,4 +841,77 @@ STATUS: CLOSED                                             CATEGORY: Identity Mg
 ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
 
 ====================================================================================
+
+### SCENARIO 2: USER IDENTITY PROFILE MODIFICATIONS
+
+**SCENARIO:** ***An employee has recently received a regional promotion and transitioned to a new corporate department. To maintain data integrity across the enterprise network and keep the global address list (GAL) accurate, a help desk technician must manually update stale corporate attributes within the active user object using the Active Directory Users and Computers (ADUC) console.***
+
+**USER CASE:** ***• Aaron English, an employee originally hired as a staff assistant, has been promoted to a senior role within the Finance department. He submits a ticket requesting that his job title, department label, and corporate office telephone extension be modified to match his new position so that internal routing, email signatures, and department-specific resource allocations sync correctly across the domain.***
+
+**SUPPORT TICKET**
+
+================================================================================
+
+TICKET ID: INC-2026-09104                                  PRIORITY: Low
+STATUS: OPEN                                               CATEGORY: Directory Ops
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
+
+================================================================================
+
+SUBJECT: Modify Stale User Account Attributes - Roster Sync Required
+
+DESCRIPTION:
+User 'Aaron English' (sAMAccountName: aenglish) requires immediate profile 
+attribute modifications following a recent internal promotion and departmental 
+transfer. 
+
+The technician must locate the user object and update his corporate record to 
+reflect his new job title, new department designation, and current office contact details. 
+These updates are essential for maintaining accurate group memberships and directory-driven 
+identity properties across the enterprise.
+
+CONSTRAINTS:
+- Modifications must follow the corporate standard naming convention for labels.
+- Changes must be applied directly to the active production user object.
+- The original user security identifier (SID) and logon name must remain untouched.
+
+================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Opened up <code> Active Directory Users and Computers </code> <br> <br> <img width="953" height="416" alt="image" src="https://github.com/user-attachments/assets/f374dc7b-96d1-490c-a116-617af3ddefc6" />
+ <br>
+  2. Went to <code> nexus.local > Standard Employees </code> and found <code> Aaron English's User Profile </code> <br> <br> <img width="534" height="338" alt="image" src="https://github.com/user-attachments/assets/b4611619-a2c5-4467-886a-813c33a903f1" />
+ <br>
+  3. Right-clicked and went to <code> Properties </code> <br> <br> <img width="260" height="347" alt="image" src="https://github.com/user-attachments/assets/0d409cda-4088-4c31-8c20-94e55110ee43" />
+ <br>
+  4. Added <code> Aaron's new office number, 123-329-1632 </code> and hit <code> Apply </code> <br> <br> <img width="257" height="335" alt="image" src="https://github.com/user-attachments/assets/ebf57047-0b7e-42e1-af32-0a4eb18bbe8f" />
+ <br>
+  5. Went to <code> Organization </code>, changed the <code> Job Title </code> to <code> Senior Corporate Tax Analyst </code>, and verified the <code> Department </code> is <code> Finance </code>, and verified the <code> Company </code> is <code> Nexus </code>; then hit <code> Apply </code> <br> <br> <img width="265" height="337" alt="image" src="https://github.com/user-attachments/assets/19f19d6c-308e-4e57-ba52-5ebbfad07aa2" />
+ <br>
+  Aaron's information has now been successfully changed
+</details>
+
+### VERIFICATION
+
+*To verify that `Aaron English's` information has been successfully changed, the following command is run on PowerShell:*
+
+```powershell
+Get-ADUser aenglish -Properties Title, Department -Server ActiveDirectory-DC01
+```
+
+*`Aaron's` information is confirmed to show that his `Title` is `Senior Corporate Tax Analyst` and his `Department` is `Finance`
+
+<img width="556" height="326" alt="image" src="https://github.com/user-attachments/assets/bf1a7207-bcf1-487a-b6ec-f346ea4f7930" />
+
+### SUPPORT TICKET CLOSED
+
+================================================================================
+
+TICKET ID: INC-2026-09104                                  PRIORITY: Low
+STATUS: CLOSED                                             CATEGORY: Directory Ops
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
+
+================================================================================
+
 
