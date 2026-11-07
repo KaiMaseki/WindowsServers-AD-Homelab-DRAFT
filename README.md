@@ -914,4 +914,98 @@ ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Direct
 
 ================================================================================
 
+### SCENARIO 3: WORKSTATION DOMAIN JOIN FAILURE
+
+**SCENARIO:** ***• A corporate workstation has lost its security channel trust relationship with the domain controller, rendering domain users unable to log into the machine. One of the IT Staff accidentally made a mistake in the configurations. The technician must diagnose the client network infrastructure, resolve an incorrect DNS assignment causing name resolution failure, and re-establish the domain trust framework.***
+
+**USER CASE:** ***Alexander Alvarado, • an end-user who recently had his account issues resolved, attempts to log into a department workstation `(Client01)`. However, the workstation is only showing `CLIENT-01` on the login screen and is completely missing the network domain sign-in options, preventing him from accessing his employee account or files.
+
+<img width="904" height="402" alt="image" src="https://github.com/user-attachments/assets/7581db86-54b7-4a03-afb7-584ebf53e6d4" />
+
+<img width="937" height="404" alt="image" src="https://github.com/user-attachments/assets/8d493777-735e-4f34-8c92-7b38659110cb" />
+
+**SUPPORT TICKET**
+
+================================================================================
+
+TICKET ID: INC-2026-09255                                  PRIORITY: High
+STATUS: OPEN                                               CATEGORY: Network / Trust
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Windows Client OS
+
+================================================================================
+
+SUBJECT: Local Hostname Lockout / Lost Domain Trust Channel on Client01
+
+DESCRIPTION:
+Workstation 'Client01' has severed its secure machine channel trust with 
+'ActiveDirectory-DC01'. The login interface has reverted to local-only 
+authentication ('CLIENT-01'), making domain login interfaces completely unavailable 
+for users like Alexander Alvarado.
+
+Root-cause analysis confirms an incorrect Preferred DNS entry ('8.8.8.8') broke 
+internal name resolution, causing the domain machine account password to go stale 
+and break trust. The technician must log in locally, correct the IP properties, and 
+rejoin the machine to the 'nexus.local' active directory structure.
+
+CONSTRAINTS:
+- Must log back into the original administrator for CLIENT-01.
+- Preferred DNS must be strictly pointed back to the internal DC IP address.
+- Active Directory computer object records must be refreshed cleanly.
+
+================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> CLIENT-01 </code> using the default login before the domain join <br> <br> <img width="951" height="392" alt="image" src="https://github.com/user-attachments/assets/2236990c-09e7-4001-96b0-9732874b8278" />
+  <br> <br> <img width="953" height="416" alt="image" src="https://github.com/user-attachments/assets/b5da3357-37ba-4c3e-a9cf-00910862211e" />
+ <br>
+  2. Went to <code> Network Connections </code> <br> <br> <img width="569" height="307" alt="image" src="https://github.com/user-attachments/assets/a566422b-44b2-45f3-b6d4-2b5aaf016b74" />
+ <br>
+  3. Right-clicked and went to <code> Properties > Internet Protocol Version 4 (TCP/IPv4) </code> <br> <br> <img width="560" height="305" alt="image" src="https://github.com/user-attachments/assets/26d0444e-ae9c-4f0c-b5b8-298dcae39e3a" />
+ <br>
+
+  It appears that when one of the IT staff was doing some configurations, one of the Junior IT Staff accidentally misconfigured the DNS to be Google's public DNS. Since there is no Internet connection, the domain join has been lost <br> <br>
+
+  4. Fixed the bad DNS by typing into the proper DNS for <code> DC-01 </code> which is <code> 192.168.10.10 </code> <br> <br> <img width="656" height="396" alt="image" src="https://github.com/user-attachments/assets/d324c471-68a1-4e40-90e9-0f113994b451" />
+ <br>
+  5. Went to <code> Command Prompt </code> and used the command <code> ipconfig /flushdns </code> to force the new DNS into effect <br> <br> <img width="557" height="310" alt="image" src="https://github.com/user-attachments/assets/32543f69-dec5-4a03-9361-29fbcf167141" />
+ <br>
+  6. Used the command <code> nslookup nexus.local </code> to verify the domain controller and server are visible <br> <br> <img width="554" height="317" alt="image" src="https://github.com/user-attachments/assets/10d6e0df-a2ed-450c-92b2-a2b10595e0e0" />
+ <br>
+  7. Pressed <code> Windows + R </code> to open <code> Run </code>, then typed <code> sysdm.cpl </code> to open <code> System Properties </code> <br> <br> <img width="210" height="247" alt="image" src="https://github.com/user-attachments/assets/9dc4369b-6402-4682-81a7-136c402a6f4e" />
+ <br>
+
+ The domain needs to be rejoined <br> <br>
+
+  8. Hit <code> change </code> then typed in <code> nexus.local </code> <br> <br> <img width="480" height="305" alt="image" src="https://github.com/user-attachments/assets/346e1b41-3685-48b4-b64e-f6542dd46079" />
+ <br>
+  9. Entered the login for <code> DC-01 Administrator's login </code>. <br> <br>
+
+  The computer is now back onto the domain <br> <br> <img width="455" height="304" alt="image" src="https://github.com/user-attachments/assets/c2bd9544-ff52-4b89-88a0-ec28b04eb5a5" />
+  <br>
+</details>
+
+### VERIFICATION
+
+*To verify that `CLIENT-01` is back on the network, `DC-01` should show the Client Workstation in `Active Directory Users and Computers` under `Computers`
+
+<img width="815" height="427" alt="image" src="https://github.com/user-attachments/assets/6725be2b-5c7b-4f0e-a369-26abc987fd6a" />
+
+*Alexander is then instructed to attempt to log back into his employee account*
+
+<img width="932" height="402" alt="image" src="https://github.com/user-attachments/assets/aa140eac-6d15-4c1d-a579-1056804181f2" />
+
+*Alexander has successfully logged back into his account*
+
+<img width="956" height="422" alt="image" src="https://github.com/user-attachments/assets/8848cfeb-250a-4e57-b377-18a09a840abc" />
+
+### SUPPORT TICKET CLOSED
+
+================================================================================
+
+TICKET ID: INC-2026-09255                                  PRIORITY: High
+STATUS: CLOSED                                             CATEGORY: Network / Trust
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Windows Client OS
+
+================================================================================
 
