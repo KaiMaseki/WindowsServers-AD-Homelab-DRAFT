@@ -1169,3 +1169,81 @@ ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Direct
 
 ====================================================================================
 
+### SCENARIO 5: DEPLOYING RESTRICTIVE INTERN ACCESS PERMISSIONS
+
+**SCENARIO:** ***An organization must provision a secure departmental storage container while onboarding temporary or junior personnel under strict security constraints. The administrator must implement a targeted permission structure that satisfies audit guidelines for lower-clearance roles. The deployment must allow the junior user to connect to the departmental root network resource and execute read-only actions, while explicitly stripping away all modification, document addition, directory creation, or file deletion capabilities to maintain structural data integrity.***
+
+**USER CASE:** ***A newly hired Marketing Intern, Rebecca Cooper, requires access to the centralized production asset repository on the primary server (\\ActiveDirectory-DC01\Nexus_Shares\Marketing). The junior employee needs to map and open this shared folder space to review promotional guidelines and graphics templates. However, to mitigate the risk of accidental data deletion or unauthorized file manipulation, the technician must apply granular filesystem constraints to block any modification actions completely.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-09752                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Identity Mgmt
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Access Control
+
+====================================================================================
+
+SUBJECT: Deploy Restrictive Read-Only Permissions for Marketing Intern Profile
+
+DESCRIPTION:
+
+The Marketing department requires immediate file system access provisioning for their newly
+onboarded intern account, Rebecca Cooper. The user requires a direct connection to the existing departmental
+root directory resource path located at \\ActiveDirectory-DC01\Nexus_Shares\Marketing.
+To comply with the principle of least privilege, this profile must be strictly bound by
+read-only operations. 
+
+A technician must connect to ActiveDirectory-DC01, modify the
+security descriptors on the file system folder, and ensure the account can cleanly list
+and copy existing materials but remains completely unauthorized to write new assets, append
+data, or execute file deletions.
+
+CONSTRAINTS:
+
+• Security modifications must be applied at the filesystem layer on ActiveDirectory-DC01.
+• The intern profile must have zero administrative overhead or structural overwrite access.
+• Must prevent all variants of file modification and deletion within the target branch.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code> and went to <code> C: > Nexus_Shares > Marketing </code> <br> <br> <img width="719" height="397" alt="image" src="https://github.com/user-attachments/assets/674772e3-4871-4e7e-86cd-fd9dfb84505b" />
+ <br>
+  2. Right-clicked <code> Marketing </code> and went to <code> Security </code> <br> <br> <img width="274" height="317" alt="image" src="https://github.com/user-attachments/assets/cc02b726-e2bf-43fa-8971-e85244bf5e12" />
+ <br>
+  3. Clicked <code> Advanced Security Settings > Disable Inheritance > Convert inherited permissions into explicit permissions on this object </code> <br> <br> <img width="611" height="341" alt="image" src="https://github.com/user-attachments/assets/029cd9fc-f820-4b76-a7a7-bec1265ab3f1" />
+ <br>
+  4. Clicked <code> Security > Edit > Add </code> and added the new intern, <code> Rebecca Cooper </code> to the <code> ACL list </code> <br> <br> <img width="499" height="316" alt="image" src="https://github.com/user-attachments/assets/dbce24b3-0df3-4c5f-b178-61aa814ea3b4" />
+ <br>
+  5. Ensured <code> Rebecca Cooper </code> can only do the following: <code> Read, List folder contents, and Read & Execute </code> <br> <br> <img width="244" height="281" alt="image" src="https://github.com/user-attachments/assets/cf5bea3d-a5bd-4528-bb8c-f2854bbfca61" />
+ <br>
+  Rebecca Cooper now has permissions set up for the <code> Marketing </code> folder
+</details>
+
+### VERIFICATION
+
+*`Rebecca Cooper` is instructed to log onto her new account, change her password for the first time, and ensure she can successfully log in*
+
+<img width="957" height="421" alt="image" src="https://github.com/user-attachments/assets/f14670b7-7e43-4bc7-9cc6-dc705c6b4b30" />
+
+*`Rebecca` is able to see the `Marketing` mapped folder in her new account*
+
+<img width="950" height="413" alt="image" src="https://github.com/user-attachments/assets/b689d794-b2e9-4c39-8b39-1b273908af7e" />
+
+*However, she cannot delete or write any files*
+
+<img width="509" height="218" alt="image" src="https://github.com/user-attachments/assets/df18537b-0c66-4271-9852-3a9813a3a995" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-09752                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: Identity Mgmt
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Access Control
+
+====================================================================================
+
