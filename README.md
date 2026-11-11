@@ -1009,3 +1009,78 @@ ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Windows Clien
 
 ================================================================================
 
+### SCENARIO 4: NETWORK CONNECTIVITY & STALE NAME RESOLUTION TROUBLESHOOTING
+
+**SCENARIO:** ***A standard domain user workstation node is encountering connection drops, slow resource access, and domain directory lookup failures following an administrative IP schema modification or network migration. The technician must interface with the host terminal to clear out stale volatile network caches, verify physical data transit routing via live packet tracing, and validate forward name resolution capabilities directly against the target domain authority database.***
+
+**USER CASE:** ***Aaron English, a Tax Specialist in the Finance department, reports that he cannot consistently reach centralized files or shared assets from his workstation Client01. He notes that network resource paths are returning timeout errors after recent network restructuring. He needs immediate connectivity restored to resume critical fiscal ledger audits.***
+
+<img width="1553" height="672" alt="image" src="https://github.com/user-attachments/assets/68c3b944-5ffe-41fd-8c07-cf3962d07195" />
+
+
+### SUPPORT TICKET
+
+====================================================================================
+
+TICKET ID: INC-2026-09104                                  PRIORITY: Low
+STATUS: OPEN                                               CATEGORY: Network Ops
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Windows Terminal
+
+====================================================================================
+
+SUBJECT: Local Cache & Name Resolution Clears Required on Client01 Workstation
+
+DESCRIPTION:
+
+Standard user 'Aaron English' (sAMAccountName: aenglish) reports total connection
+timeouts and resource path resolution failures on workstation Client01. The client
+node is holding onto stale routing references in its volatile local cache following
+recent subnet changes within the isolated VMnet2 lab perimeter.
+
+A Tier 1 technician must access the command line interface on Client01, flush the
+obsolete local resolver tables, run diagnostic utilities to test Layer-3 data loops,
+and verify successful forward name translation to restore seamless communication boundaries
+with the nexus.local domain controller.
+
+CONSTRAINTS:
+
+• Remediation commands must be executed locally within the Client01 workstation shell.
+• Must verify a 0% packet loss threshold to confirm absolute structural transit health.
+• Forward hostname queries must map accurately back to the core database authority IP:
+'192.168.10.10'.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+
+  1. Logged into the administrator <br> <br> <img width="956" height="409" alt="image" src="https://github.com/user-attachments/assets/981447e5-05aa-447d-8330-7b288a4b646a" />
+ <br>
+  2. Opened up <code> Network Connections </code> <br> <br> <img width="561" height="305" alt="image" src="https://github.com/user-attachments/assets/479728fa-9c15-486b-aada-79b4ef05c97e" />
+ <br>
+  3. Verified that the <code> DNS Server Address </code> is <code> 192.168.10.10 </code> <br> <br> <img width="552" height="315" alt="image" src="https://github.com/user-attachments/assets/00b63b43-89ca-4a1e-b955-8d0abcb25d8c" />
+ <br>
+  4. Opened up <code> Command Prompt </code> and typed the command <code> ipconfig /flushdns </code> to reset the DNS back to normal <br> <br> <img width="557" height="314" alt="image" src="https://github.com/user-attachments/assets/cc147abc-ba29-4cc5-a7c9-bb3eb38a3c8f" />
+ <br>
+</details>
+
+### VERIFICATION
+
+*The IT Staff verified that network connections were normal by using `nslookup nexus.local`*
+
+<img width="557" height="313" alt="image" src="https://github.com/user-attachments/assets/f36d3cfd-2240-45c2-b8a3-0d8759b9e634" />
+
+*Afterwards, `Aaron English` was instructed to try and access his centralized files and shared assets. He was successful in accessing them*
+
+<img width="1553" height="672" alt="image" src="https://github.com/user-attachments/assets/34235b82-6c07-4986-b953-2884784f58ac" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-09104                                  PRIORITY: Low
+STATUS: CLOSED                                             CATEGORY: Network Ops
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Windows Terminal
+
+====================================================================================
+
