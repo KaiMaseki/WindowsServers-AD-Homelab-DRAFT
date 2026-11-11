@@ -1245,5 +1245,92 @@ TICKET ID: INC-2026-09752                                  PRIORITY: Medium
 STATUS: CLOSED                                             CATEGORY: Identity Mgmt
 ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Access Control
 
-====================================================================================
+======================================================================================
+
+### SCENARIO 6: AUTOMATED PRINTER DEPLOYMENT VIA GROUP POLICY
+
+**SCENARIO:** ***An enterprise environment requires a centralized, automated method to provision corporate network hardware to end-user workstations without requiring manual driver installations or local workstation interventions. The systems administrator must configure a centralized deployment policy within the Active Directory database tree. This setup ensures that when any authorized standard employee initializes a domain desktop session, the operating system background processes automatically map the target department office hardware based on their logical group assignment.***
+
+**USER CASE:** ***Standard employees across the corporate office floor require immediate, uninhibited access to the newly deployed central multi-function office printer (\\ActiveDirectory-DC01\HQ-Office-Printer). Rather than sending a Tier 1 technician to manually map the network hardware and install print drivers on every individual machine, the administrator must deploy a Group Policy Object (GPO) to push the printer connection automatically to all standard employees logging into Client01.***
+
+**SUPPORT TICKET**
+
+===============================================================================================
+
+TICKET ID: INC-2026-10115                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Group Policy
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
+
+===============================================================================================
+
+SUBJECT: Automated Network Printer Deployment via Group Policy for Standard Employees
+
+DESCRIPTION:
+
+Operations has deployed a new high-capacity office printer asset on the corporate floor.
+To maintain uniform endpoint deployment standards, this hardware must not be manually
+mapped via individual local client control panel configurations.
+
+A technician must connect to the primary domain controller (ActiveDirectory-DC01), ensure
+the print device is shared correctly across the local sandbox subnet, and engineer a targeted
+Group Policy Object (GPO). The policy must be linked directly to the standard workforce
+Organizational Unit to automatically push the print path \\ActiveDirectory-DC01\HQ-Office-Printer
+to the user space during network profile initialization.
+
+CONSTRAINTS:
+
+• The deployment policy must be constructed and linked directly from the server console on DC01.
+• The print device mapping must target the user configuration space to ensure it follows the employee.
+• Must execute silently in the background without requiring local workstation administrative elevation.
+
+=======================================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code> and installed the <code> Print Server </code> Roles into the server <br> <br> <img width="953" height="419" alt="image" src="https://github.com/user-attachments/assets/8c008903-d8e9-4cef-a6a6-ed1f35d4e68b" />
+ <br>
+  2. Opened up <code> Print Management </code> <br> <br> <img width="588" height="395" alt="image" src="https://github.com/user-attachments/assets/60849b8d-2588-4ea2-b7ac-69c36600a82e" />
+ <br> 
+  3. Went to <code> Print Servers > ACTIVEDIRECTORY-DC01 </code>, right-clicked and clicked <code> Add Printer </code> <br> <br> <img width="605" height="386" alt="image" src="https://github.com/user-attachments/assets/a7091522-07f9-4406-b4cf-7ee125b3c7ea" />
+ <br>
+  4. on the <code> Network Printer Installation Wizard </code>, clicked on <code> Add a new printer </code> <br> <br> <img width="372" height="295" alt="image" src="https://github.com/user-attachments/assets/0d6bf47c-d76c-4eb5-bec8-7e718e580a17" />
+ <br>
+  5. Installed a generic baseline driver <code> Generic/Text only </code> <br> <br> <img width="361" height="290" alt="image" src="https://github.com/user-attachments/assets/203f5658-8655-4176-9e14-a5a688538b3b" />
+ <br>
+  6. Named the printer <code> HQ-Office-Printer </code> and clicked <code> Share this printer </code> <br> <br> <img width="362" height="290" alt="image" src="https://github.com/user-attachments/assets/7460ab4b-13d8-4883-bff2-686854bc8e9c" />
+ <br>
+  7. Finished the installation of the printer <br> <br> <img width="357" height="289" alt="image" src="https://github.com/user-attachments/assets/69b048be-aae2-4b93-8532-89144c0135d8" />
+ <br>
+  8. Opened up <code> Group Policy Management </code> and made a new GPO called <code> GPO_DEPLOY_HQ_PRINTER </code> <br> <br> <img width="954" height="393" alt="image" src="https://github.com/user-attachments/assets/80488cf0-307d-42dc-bf68-1197d8bbfc79" />
+ <br>
+  9. Right-clicked on the GPO and went to <code> User Configuration > Preferences > Control Panel Settings > Printers </code> <br> <br> <img width="499" height="356" alt="image" src="https://github.com/user-attachments/assets/18f689c2-1cfa-47fe-a1c8-7c0b9c23a24a" />
+ <br>
+  10. Right-clicked <code> New > Shared Printer </code> and typed in <code> \\ActiveDirectory-DC01\HQ-Office-Printer </code> in the <code> Share path </code>, chose <code> Update </code>, and checked <code> Set this as the default printer </code>, then hit <code> Apply </code> <br> <br> <img width="492" height="317" alt="image" src="https://github.com/user-attachments/assets/9a7f02c9-63fd-4f07-963d-47cb9078840c" />
+ <br>
+  11. Enforced the Group Policy on <code> Nexus Enterprise </code> <br> <br> <img width="953" height="387" alt="image" src="https://github.com/user-attachments/assets/af3e2495-f110-41be-a603-44d819b035bd" />
+ <br>
+  12. Forced a <code> Group Policy Update </code> on both <code> DC-01 </code> and <code> CLIENT-01 </code> <br> <br> <img width="952" height="413" alt="image" src="https://github.com/user-attachments/assets/6e91339b-422f-4425-89c8-ba5a020a5ed0" />
+ <br> <br> <img width="956" height="413" alt="image" src="https://github.com/user-attachments/assets/f3127dc7-498c-4a6c-9faf-62af2d5cb989" />
+ <br>
+  The printer now has been shared with all employees
+</details>
+
+### VERIFICATION
+
+*`Alexander Alvarado` is instructed to login to his account and to try to see if he has access to the new printer. He successfully is able to find the printer for a test*
+
+<img width="1539" height="672" alt="image" src="https://github.com/user-attachments/assets/770c63f2-df6f-4cdb-8829-732cce06b279" />
+
+### SUPPORT TICKET CLOSED
+
+===============================================================================================
+
+TICKET ID: INC-2026-10115                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: Group Policy
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
+
+===============================================================================================
+
+## END OF TIER 1 SCENARIOS
+
 
