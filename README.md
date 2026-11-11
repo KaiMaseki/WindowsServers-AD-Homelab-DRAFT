@@ -1018,7 +1018,7 @@ ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Windows Clien
 <img width="1553" height="672" alt="image" src="https://github.com/user-attachments/assets/68c3b944-5ffe-41fd-8c07-cf3962d07195" />
 
 
-### SUPPORT TICKET
+**SUPPORT TICKET**
 
 ====================================================================================
 
@@ -1072,7 +1072,7 @@ CONSTRAINTS:
 
 *Afterwards, `Aaron English` was instructed to try and access his centralized files and shared assets. He was successful in accessing them*
 
-<img width="1553" height="672" alt="image" src="https://github.com/user-attachments/assets/34235b82-6c07-4986-b953-2884784f58ac" />
+<img width="1539" height="672" alt="image" src="https://github.com/user-attachments/assets/7cdaca09-e703-40a5-ba75-9cfdaf25820b" />
 
 ### SUPPORT TICKET CLOSED
 
@@ -1081,6 +1081,91 @@ CONSTRAINTS:
 TICKET ID: INC-2026-09104                                  PRIORITY: Low
 STATUS: CLOSED                                             CATEGORY: Network Ops
 ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Windows Terminal
+
+====================================================================================
+
+### SCENARIO 4: MAPPING A NETWORK DRIVE (USER PROFILE INFRASTRUCTURE)
+
+**SCENARIO:** ***An organization requires a centralized, scalable methodology for provisioning department shared folders to corporate personnel without manual endpoint configuration. The systems administrator must configure automated network storage paths directly within the centralized directory database authority. This ensures that whenever a domain user initializes an authorized workstation session, the desktop environment automatically mounts the specified target shared volume based on their security group policy profile constraints.***
+
+**USER CASE:** ***Aaron English, the Tax Specialist in the Finance division, requires a dedicated, uniform file storage environment that follows his domain identity context. The directory administrator must configure his explicit domain user account settings on Active Directory-DC01 so that his profile dynamically provisions the secure corporate ledger repository (\ActiveDirectory-DC01\FinanceShare) as logical volume drive letter 'F:' upon initialization of any endpoint node like Client01.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-09431                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Storage Ops
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: Centralized Network Drive Profile Mapping for Finance Account Profile
+
+DESCRIPTION:
+
+Finance user 'Aaron English' (sAMAccountName: aenglish) requires a persistent, server-side
+home folder or network drive path mapping to access secure department ledger data.
+To maintain centralized management, this deployment must not be manually executed via
+individual client workspace GUI screens.
+
+The technician must connect directly to the primary domain controller (ActiveDirectory-DC01),
+modify the target user's object attributes within the directory tree, and bind the path
+\\ActiveDirectory-DC01\FinanceShare natively to logical letter assignment 'F:'. This will
+guarantee uniform resource path loading during network profile synchronization.
+
+CONSTRAINTS:
+
+• Profile adjustments must be executed directly from the ActiveDirectory-DC01 console interface.
+• Configuration must be mapped within the standard object profile attributes block.
+• Must explicitly assign the 'F:' drive letter to enforce department ledger standards.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code>, went to the <code> C: Drive </code> and made a new folder called <code> FinanceShare </code> <br> <br> <img width="707" height="385" alt="image" src="https://github.com/user-attachments/assets/f1d70d02-c063-4dcc-8f0c-d7218e697c25" />
+ <br>
+  2. Right-clicked <code> FinanceSharing </code> and went to <code> Properties > Sharing </code> <br> <br> <img width="691" height="365" alt="image" src="https://github.com/user-attachments/assets/e0898881-4a62-4ecc-8af8-3663975caa02" />
+ <br>
+  3. Clicked <code> Advanced Sharing </code> and checked <code> Share this folder </code> <br> <br> <img width="402" height="309" alt="image" src="https://github.com/user-attachments/assets/0d1a64df-3e5a-48d6-a3d5-dcf4d39195e2" />
+ <br>
+  4. Clicked on <code> Permissions </code> and removed <code> Everyone </code> from <code> Group or user names </code> <br> <br> <img width="447" height="319" alt="image" src="https://github.com/user-attachments/assets/645818f1-3a62-418d-9381-e3172a56d0d9" />
+ <br>
+  5.  Clicked on <code> Add </code>, ensured the group <code> USA_Finance </code> had been created with <code> Aaron English </code> in it, and added him to <code> Permissions </code> <br> <br> <img width="599" height="385" alt="image" src="https://github.com/user-attachments/assets/3f81c60a-e0f9-422e-9369-d07651d19809" />
+ <br>
+  6. Gave <code> Full Control </code> to <code> Aaron </code> and clicked <code> Apply </code> <br> <br> <img width="488" height="312" alt="image" src="https://github.com/user-attachments/assets/b2010d1a-6704-4fd6-a137-09072f0e258b" />
+ <br>
+  7. Went to <code> Security > Edit </code> and allowed <code> Full Control </code> for <code> USA_Finance </code> while denying everything for <code> Nexus Users </code> <br> <br> <img width="709" height="374" alt="image" src="https://github.com/user-attachments/assets/746221c5-3374-4655-a8ed-ab0f9b9bb2b5" />
+ <br>
+  8. Opened <code> Active Directory Users and Computers </code> <br> <br> <img width="953" height="418" alt="image" src="https://github.com/user-attachments/assets/bb2ec8df-9a98-4852-ae56-24e23582ea24" />
+ <br>
+  9. Went to <code> nexus.local > Nexus Enterprise > USA > Users > Finance </code> and located <code> Aaron English </code> <br> <br> <img width="542" height="342" alt="image" src="https://github.com/user-attachments/assets/3822e2b2-7b06-46c1-ae11-a609a904a47e" />
+ <br>
+  10. Right-clicked on <code> Aaron English </code>, and went to <code> Properties > Profile </code> <br> <br> <img width="257" height="340" alt="image" src="https://github.com/user-attachments/assets/5e173263-08f9-437e-9e97-6524262ff511" />
+ <br>
+  11. Connected the mapped folder <code> FinanceShare </code> to the <code> F: Drive </code> under <code> \\ActiveDirectory-DC01\FinanceShare </code> <br> <br> <img width="269" height="353" alt="image" src="https://github.com/user-attachments/assets/8eac681e-83d2-4a2a-b003-7e17c7145c94" />
+ <br>
+  The mapped folder <code> FinanceShare </code> has now been mapped to <code> Aaron English's User Profile </code>
+</details>
+
+### VERIFICATION
+
+*`Aaron English` is now instructed to log into his account to verify he now has access to the mapped drive. As he logs on, he can see the mapped drive `FinanceShare` with his shared files and assets*
+
+<img width="955" height="419" alt="image" src="https://github.com/user-attachments/assets/bea36f86-1aca-4f90-a253-07e6a72c7f72" />
+
+*The mapped drive also has all of `Aaron's shared files and assets`*
+
+<img width="1545" height="672" alt="image" src="https://github.com/user-attachments/assets/581f58b2-806b-4267-8459-e4f7afaf4389" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-09431                                  PRIORITY: Medium
+STATUS: CLOSED                                               CATEGORY: Storage Ops
+ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Directory
 
 ====================================================================================
 
