@@ -1410,3 +1410,76 @@ prevent unnecessary Group Policy processing.
 
 *`Joshua Allen's User Account` has been successfully disabled past his resignation*
 
+### SCENARIO 8: URGENT ACCESS REVOCATION & COMPROMISED ACCOUNT CONTAINMENT
+
+**SCENARIO:** ***When an enterprise security monitoring alert detects unauthorized access or credential compromise on an active domain profile, the systems administrator must execute an immediate containment protocol. Unlike routine lifecycle offboarding, incident response requires rapid neutralization of active Kerberos authentication tickets, forced termination of live workstation sessions, and forensic verification of directory security logs to ensure the threat actor is completely evicted from the network.***
+
+**USER CASE:** ***Security operations triggered a high-priority alert indicating suspicious authentication activity on the account of Billy Odom, a Payroll Specialist in the Asia Finance division. To prevent unauthorized access to sensitive payroll ledgers, the Tier 2 System Administrator must connect to Active Directory-DC01, immediately disable the compromised account, execute a double password scramble to invalidate cached authentication tokens, forcefully terminate Billy's active desktop session on Client01, and audit the Security Event Logs to verify complete containment.***
+
+**SUPPORT TICKET**
+
+SUPPORT TICKET:
+
+====================================================================================
+
+TICKET ID: INC-2026-10512                                  PRIORITY: Critical
+STATUS: OPEN                                               CATEGORY: Security Ops
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: Urgent Access Revocation - Compromised Account Containment (Billy Odom)
+
+DESCRIPTION:
+
+Automated security monitoring has flagged anomalous logon behavior associated with
+user 'Billy Odom' (sAMAccountName: bodom). Credential compromise is suspected, and
+an active session is currently established on workstation Client01.
+Because speed is critical to protect corporate financial data, a Tier 2 System
+Administrator must immediately disable the bodom account, rotate the password twice
+in rapid succession to purge cached password history and invalidate active Kerberos
+tokens, remotely kill the live session on Client01, and inspect the Domain Controller
+Security Event Logs (Event IDs 4725 and 4624/4740) to confirm complete isolation.
+
+CONSTRAINTS:
+
+• Containment actions must be executed immediately from ActiveDirectory-DC01.
+• Password must be scrambled twice consecutively to flush NTLM/Kerberos token caches.
+• Live workstation session must be forcefully terminated without waiting for user logoff.
+• Containment must be forensically verified via Windows Event Viewer Security logs.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code> and went to <code> Active Directory Users and Computers </code>
+  2. Right clicked on <code> Billy Odom </code> and <code> Reset Password </code> to <code> Containment#1199 </code> <br> <br> <img width="530" height="346" alt="image" src="https://github.com/user-attachments/assets/3964835d-6dd3-48a2-b8a1-a84339aa5b84" />
+ <br>
+  3. Reset <code> Billy Odom's </code> password a second time to <code> Lockdown#2277 </code> in order to scramble the password <br> <br> <img width="551" height="365" alt="image" src="https://github.com/user-attachments/assets/3caf3140-8085-4ec8-913b-700ed66d9aeb" />
+ <br>
+  4. Right-clicked <code> Billy Odom </code> and clicked <code> Disable Account </code> <br> <br> <img width="545" height="339" alt="image" src="https://github.com/user-attachments/assets/cb21da8c-7650-4517-9a29-58ef0a4b81be" />
+ <br>
+  5. Went to <code> Properties > General </code> and wrote the description <code> "CONTAINED - Security Incident INC-2026-10512 - 11/13/2026" </code> <br> <br> <img width="950" height="385" alt="image" src="https://github.com/user-attachments/assets/f5404c3e-eaae-49b7-b587-03520a1aa6fa" />
+ <br>
+  6. Made an OU called <code> Hacked Users </code> and moved <code> Billy Odom </code> to the OU <br> <br> <img width="953" height="386" alt="image" src="https://github.com/user-attachments/assets/b6560dbd-677b-472e-9414-b3414b9cf345" />
+ <br>
+  At the current point, <code> Billy Odom's </code> hacker still has access to his account <br> <br> <img width="1903" height="826" alt="image" src="https://github.com/user-attachments/assets/f7c52684-df37-47b3-921d-62735bde0aa3" />
+ <br>
+  7. Opened up <code> Command Prompt </code> as <code> Administrator </code> and ran the code <code> query session /server:192.168.10.100 </code> <br> <br> <img width="560" height="332" alt="image" src="https://github.com/user-attachments/assets/2147ee67-cc0c-4f30-add1-94ed52ddea52" />
+ <br>
+  8. Ran the code <code> logoff 1 /server:192.168.10.100 </code> <br> <br> <img width="560" height="323" alt="image" src="https://github.com/user-attachments/assets/ce615c78-ade3-4fc8-920e-508b277d1391" />
+ <br> <br> <img width="938" height="389" alt="image" src="https://github.com/user-attachments/assets/6b2510ce-98b5-47f0-876f-f5406721b9bc" />  
+</details>
+
+### VERIFICATION
+
+*The IT Staff was asked to verify that the security threat has been neutralized. The IT Staff shows that `Billy Odom's` account has been disabled with the password reset several times
+
+<img width="955" height="416" alt="image" src="https://github.com/user-attachments/assets/dd372a18-bfb1-4816-8fef-546a84aabd74" />
+
+*The account has also been forcibly logged off as well*
+
+<img width="560" height="323" alt="image" src="https://github.com/user-attachments/assets/ce615c78-ade3-4fc8-920e-508b277d1391" />
+
+<img width="955" height="400" alt="image" src="https://github.com/user-attachments/assets/4057f02a-15b2-4437-9702-6529164538e2" />
+
