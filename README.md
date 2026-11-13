@@ -1331,6 +1331,82 @@ ASSIGNED TO: Tier 1 Help Desk                              SYSTEM: Active Direct
 
 ===============================================================================================
 
-## END OF TIER 1 SCENARIOS
+### END OF TIER 1 SCENARIOS
 
+### TIER 2: JUNIOR SYSTEM ADMINISTRATOR SCENARIOS
+
+The following scenarios will be enactments of situations that may arise and need a `Tier 2`, or `Junior System Administrator` to handle these issues, user cases, and support tickets
+
+### SCENARIO 7: STANDARD EMPLOYEE OFFBOARDING (SCHEDULED DEPARTURE)
+
+**SCENARIO:** ***When a corporate employee completes a scheduled departure from the organization, the systems administrator must execute a standardized offboarding protocol to secure enterprise resources while maintaining audit integrity. Rather than deleting the user object outright—which destroys historical SID mappings and file ownership metadata—the administrator must revoke authentication capabilities, scramble the credential string, strip department security group memberships, document the lifecycle change, and relocate the object into a dedicated isolation container.***
+
+**USER CASE:** ***Human Resources has submitted a standard lifecycle offboarding request for Joshua Allen, an Account Executive in the USA Sales division, following his scheduled departure date. The Tier 2 administrator must connect to Active Directory-DC01, neutralize the account's ability to authenticate across the nexus.local domain, remove all elevated or departmental security access tokens, and transfer the profile object into a dedicated Disabled Users Organizational Unit.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-10489                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Identity Lifecycle
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: Standard Offboarding Protocol - Account Neutralization & OU Relocation
+
+DESCRIPTION:
+
+Human Resources has submitted a scheduled departure notice for user 'Joshua Allen'
+(sAMAccountName: jallen), effective immediately at the close of business.
+To maintain strict enterprise security compliance and preserve historical audit
+trails, the account object must not be deleted. A Tier 2 System Administrator must
+access Active Directory Users and Computers (ADUC) on ActiveDirectory-DC01,
+immediately disable the account, rotate the password to a randomized complex string,
+strip all departmental security group memberships, append an offboarding note to the
+description attribute, and migrate the object to the isolated Disabled Users OU.
+
+CONSTRAINTS:
+
+• Account object must remain intact in the directory for future audit compliance.
+• All non-default security group memberships must be completely revoked.
+• Object must be physically relocated out of the active Standard Employees OU to
+prevent unnecessary Group Policy processing.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code> and went to <code> Active Directory Local Users and Accounts </code> <br> <br> <img width="955" height="389" alt="image" src="https://github.com/user-attachments/assets/577b5763-4e3e-4831-aba5-ca37e8ee71f0" />
+ <br>
+  2. Navigated to <code> Nexus.local > Standard Employees </code> and looked for <code> Joshua Allen </code> <br> <br> <img width="533" height="336" alt="image" src="https://github.com/user-attachments/assets/7f0b6f6c-688d-4925-bd0d-5dee9f6635af" />
+ <br>
+  3. Right-clicked on <code> Joshua Allen's User Account </code> and clicked <code> Reset Password </code> while resetting the password to <code> Offboarding#9921 </code> <br> <br> <img width="541" height="335" alt="image" src="https://github.com/user-attachments/assets/f6a6f14a-7dcc-4bc2-901c-460493341914" />
+ <br>
+  4. Right-clicked <code> Joshua Allen </code> and clicked <code> Disable Account </code> <br> <br> <img width="547" height="353" alt="image" src="https://github.com/user-attachments/assets/af66b1ff-e127-498a-83f2-eb0e4670b51f" />
+ <br>
+  5. Right-clicked <code> Joshua Allen </code> and clicked <code> Properties > General </code>, then updated <code> Description </code> as <code> "Disabled per HR Offboarding Ticket INC-2026-10489 - 11/13/2026" </code> <br> <br> <img width="271" height="347" alt="image" src="https://github.com/user-attachments/assets/15ce77ba-3dcb-4612-965c-462f779c6659" />
+ <br>
+  6. Went to <code> Member of </code> and verified that no other groups are associated with <code> Joshua Allen </code> <br> <br> <img width="256" height="333" alt="image" src="https://github.com/user-attachments/assets/61ba0ef6-3e82-4a2f-a3cf-bfa303f66bdf" />
+ <br>
+  7. Created a new <code> Organizational Unit </code> called <code> Resigned Users </code> <br> <br> <img width="521" height="341" alt="image" src="https://github.com/user-attachments/assets/29d381d6-b310-4a53-b463-bc3c1d7a8bf9" />
+ <br>
+  8. Moved <code> Joshua Allen </code> to <code> Resigned Users </code> <br> <br> <img width="674" height="302" alt="image" src="https://github.com/user-attachments/assets/2f6db801-a024-4a60-9681-b20692aabd6f" />
+ <br>
+  <code> Joshua Allen </code>'s account has now been removed and moved into the appropriate OU 
+</details>
+
+### VERIFICATION
+
+*The IT Staff was asked to verify that the User Account of `Joshua Allen` has been disabled and moved to the appropriate OU*
+
+<img width="674" height="302" alt="image" src="https://github.com/user-attachments/assets/3651e5ee-f254-4f7d-aac8-c5b2237258c0" />
+
+*The second verification is to ensure that `Joshua Allen's User Account` has been disabled*
+
+<img width="935" height="412" alt="image" src="https://github.com/user-attachments/assets/fefdcea5-19c2-4d39-8419-0ba26aff5c5e" />
+
+<img width="931" height="408" alt="image" src="https://github.com/user-attachments/assets/2d97c6d6-00ed-4ea4-9d55-9f17db838f6f" />
+
+*`Joshua Allen's User Account` has been successfully disabled past his resignation*
 
