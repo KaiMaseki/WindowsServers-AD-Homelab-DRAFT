@@ -1483,3 +1483,86 @@ CONSTRAINTS:
 
 <img width="955" height="400" alt="image" src="https://github.com/user-attachments/assets/4057f02a-15b2-4437-9702-6529164538e2" />
 
+### SCENARIO 9: SECURITY GROUP ACCESS PROVISIONING & TOKEN REFRESH
+
+**SCENARIO:** ***In an enterprise environment, assigning file and folder permissions directly to individual user accounts creates severe administrative overhead and security gaps. To maintain scalable Role-Based Access Control (RBAC), systems administrators provision Global Security Groups in Active Directory and assign permissions to those groups instead. When an employee is added to a new security group, the administrator must also refresh the user's active security token on their client endpoint so the new access rights take effect without delay.***
+
+**USER CASE:** ***Kenneth King, a Sales Representative in the USA Sales division, has been assigned to a cross-regional revenue forecasting project and requires immediate access to the restricted Sales repository (\\ActiveDirectory-DC01\Nexus_Shares\Sales). The Tier 2 System Administrator must connect to Active Directory-DC01, provision a dedicated Global Security Group named Sales_Dept, add Kenneth King to the group, bind the group to the Sales directory permissions, and force a policy and security token refresh on Client01.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-10644                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Access Control
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: Provision Global Security Group & Refresh Access Token (Kenneth King)
+
+DESCRIPTION:
+
+Sales management requests immediate read/write folder access for user 'Kenneth King'
+(sAMAccountName: kking) to the centralized Sales repository on ActiveDirectory-DC01.
+To adhere to Role-Based Access Control (RBAC) standards, permissions must not be
+assigned directly to the individual user object. A Tier 2 System Administrator must
+create a Global Security Group (Sales_Dept), assign kking as a member, apply
+Modify NTFS permissions for the group on the Sales shared directory, and verify
+group membership propagation on Client01 via gpupdate /force and whoami /groups.
+
+CONSTRAINTS:
+
+• Permissions must be granted strictly via a Global Security Group, never per-user.
+• Group scope must be configured as Global and Group type as Security.
+• Active security token propagation must be verified on Client01 via CLI utilities.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code> and went to <code> Active Directory Users and Computers </code> <br> <br> <img width="955" height="391" alt="image" src="https://github.com/user-attachments/assets/542e1057-5d5c-4ffb-9d7d-d45cc8ed6758" />
+ <br>
+  2. Created a new Group in <code> nexus.local </code> called <code> Sales_Dept_SG </code> <br> <br> <img width="527" height="322" alt="image" src="https://github.com/user-attachments/assets/54075f5e-62a2-4139-a23d-8e90ed4951b2" />
+ <br>
+  3. Double-clicked <code> Sales_Dept_SG </code>, went to <code> Members </code> and clicked <code> Add </code> <br> <br> <img width="530" height="337" alt="image" src="https://github.com/user-attachments/assets/53ff2f44-454d-4816-af4e-c9f0427ad3d7" />
+ <br>
+  4. Added <code> Kenneth King (kking) </code> to the new group and clicked <code> Apply </code>  <br> <br> <img width="535" height="329" alt="image" src="https://github.com/user-attachments/assets/17af33bd-4c80-403a-bde9-e7dc1cc4773f" />
+ <br>
+  5. Verified that there was a folder called <code> Sales </code> under <code> C:\Nexus_Shares </code> <br> <br> <img width="716" height="369" alt="image" src="https://github.com/user-attachments/assets/a33dce54-fbf7-4efa-8cbe-eb4ca2f3daa1" />
+ <br>
+  6. Right-clicked <code> Sales </code> and went to <code> Properties > Security > Advanced > Disable Inheritance </code> and clicked on <code> Convert inherited permissions into explicit permissions for this object </code> <br> <br> <img width="523" height="324" alt="image" src="https://github.com/user-attachments/assets/8da5c2ca-141b-4937-a9f1-935b364378a1" />
+ <br>
+  7. Added <code> Sales_Dept_SG </code> to the group, clicked <code> Modify + Allow </code> and clicked <code> Apply </code> <br> <br> <img width="625" height="374" alt="image" src="https://github.com/user-attachments/assets/ac2de840-cf9d-4bbc-b497-076dc55827f2" />
+ <br> <br> <img width="524" height="328" alt="image" src="https://github.com/user-attachments/assets/df981e06-c93c-44b1-8511-cff914462d68" />
+ <br> 
+  8. Logged onto <code> Kenneth King's User Account </code> and ran a <code> Forced Group Policy Update </code> <br> <br> <img width="946" height="409" alt="image" src="https://github.com/user-attachments/assets/02f7d7d1-bf2e-4f57-8e56-4c8214dc0966" />
+ <br>
+  9. Refreshed the Kerberos Security Token by signing out and signing back into <code> Kenneth King </code>. Ran the command <code> whoami /groups | findstr /i "Sales_Dept" </code> <br> <br> <img width="952" height="308" alt="image" src="https://github.com/user-attachments/assets/7342b2e2-da1f-43c7-9314-24cf35c0d7e6" />
+ <br>
+  10. Verified that <code> Kenneth King </code> could access <code> Sales </code> via <code> \\ActiveDirectory-DC01\Nexus_Shares\Sales </code> <br> <br> <img width="956" height="410" alt="image" src="https://github.com/user-attachments/assets/78010d6f-2342-4754-aa03-29abff5f537a" />
+ <br>
+  <code> Sales_Dept_SG </code> now has access to the <code> Sales </code> network folder in <code> DC-01 </code> 
+</details>
+
+### VERIFICATION
+
+*`Kenneth King` is instructed to write the command `whoami /groups | findstr /i "Sales_Dept"` and confirm that he is in the `Sales_Dept_SG`*
+
+<img width="956" height="417" alt="image" src="https://github.com/user-attachments/assets/ae24a8c6-5084-429a-8ce8-5a06f51a5ff5" />
+
+*`Kenneth` is then instructed to ensure he has access to the `Sales` folder by typing in File Explorer, `\\ActiveDirectory-DC01\Nexus_Shares\Sales`. He is successfully able to access the folder*
+
+<img width="1546" height="672" alt="image" src="https://github.com/user-attachments/assets/efc57b8a-9096-4111-bba8-5fae773eade0" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-10644                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: Access Control
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Directory
+
+====================================================================================
+
+
