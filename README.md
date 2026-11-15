@@ -1418,8 +1418,6 @@ prevent unnecessary Group Policy processing.
 
 **SUPPORT TICKET**
 
-SUPPORT TICKET:
-
 ====================================================================================
 
 TICKET ID: INC-2026-10512                                  PRIORITY: Critical
@@ -1566,3 +1564,174 @@ ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Direct
 ====================================================================================
 
 
+### SCENARIO 10: STALE COMPUTER OBJECT AUDIT & LIFECYCLE CLEANUP
+
+**SCENARIO:** ***Over time, enterprise Active Directory databases accumulate orphaned computer accounts from retired laptops, replaced desktops, and decommissioned virtual machines. Leaving stale computer objects active introduces unnecessary attack surface area and clutters directory queries. To maintain directory hygiene and security compliance, the systems administrator must periodically audit the domain for inactive workstation records exceeding a 90-day logon threshold, disable and quarantine them for a grace period, and permanently decommission verified stale objects.***
+
+**USER CASE:** ***Infrastructure Operations has requested a routine quarterly directory hygiene audit on Active Directory-DC01 to identify and remove decommissioned endpoint records across the nexus.local domain. The Tier 2 System Administrator must use PowerShell and Active Directory Users and Computers (ADUC) to query computer objects inactive for over 90 days, disable the identified stale workstation account (LEGACY-WS-014), relocate it to a quarantined Staging OU, and execute final object removal.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-10791                                  PRIORITY: Low
+STATUS: OPEN                                               CATEGORY: Directory Hygiene
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: Quarterly Active Directory Stale Computer Object Audit & Cleanup
+
+DESCRIPTION:
+
+Routine infrastructure compliance requires an audit of all domain-joined computer
+objects within nexus.local to identify endpoints that have not authenticated
+with the Domain Controller in over 90 days.
+
+A Tier 2 System Administrator must query the Active Directory database on
+ActiveDirectory-DC01, isolate any inactive workstation objects (flagging target
+LEGACY-WS-014), disable the machine account to revoke its domain trust, move it
+to a quarantine container (Disabled Computers) for lifecycle tracking, and
+complete final deletion once verified decommissioned.
+
+CONSTRAINTS:
+• Audit must be executed via Active Directory PowerShell modules on ActiveDirectory-DC01.
+• Active production endpoints (ActiveDirectory-DC01 and Client01) must remain untouched.
+• Stale object must be disabled and quarantined prior to permanent deletion to follow
+standard enterprise change-control safeguards.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code>, opened up <code> PowerShell </code> in <code> Administrator Mode </code>, and created a dummy decommissioned workstation using the command <code> New-ADComputer -Name "LEGACY-WS-014" -SamAccountName "LEGACY-WS-014$" -Description "Decommissioned Finance Desktop - Replaced Q2 2026" -Enabled $true
+ </code> <br> <br> <img width="956" height="392" alt="image" src="https://github.com/user-attachments/assets/cd50c910-4fd4-4c31-926f-5d4ac0e4bfbc" />
+ <br>
+  2. Created a 90-day inactivity cutoff for <code> LEGACY-WS-014 </code> using the code <code> $DaysInactive = 90
+$CutoffDate = (Get-Date).AddDays(-$DaysInactive) Get-ADComputer -Filter {LastLogonDate -lt $CutoffDate -or LastLogonDate -notlike "*"} -Properties LastLogonDate, OperatingSystem, Description | Select-Object Name, Enabled, LastLogonDate, Description | Format-Table -AutoSize </code> <br> <br> <img width="958" height="212" alt="image" src="https://github.com/user-attachments/assets/8d3ae43a-f8fc-404c-be2b-ca4053528bce" />
+ <br>
+  3. Disabled and quarantined <code> LEGACY-WS-014 </code> using the following code <code> Disable-ADAccount -Identity "LEGACY-WS-014$" </code> <br> <br> <img width="951" height="229" alt="image" src="https://github.com/user-attachments/assets/ad0bb32b-868d-4d87-8a9e-1401df89f4e7" />
+ <br>
+  4. Opened <code> Active Directory Users and Computers </code> and created a new OU called <code> Disabled Computers </code> <br> <br> <img width="530" height="329" alt="image" src="https://github.com/user-attachments/assets/258152a2-3eca-41f0-be41-1a3faeb56349" />
+ <br>
+  5. Went to <code> Computers </code>, right-clicked on <code> LEGACY-WS-014 </code> and moved it to <code> Disabled Computers </code> <br> <br> <img width="523" height="338" alt="image" src="https://github.com/user-attachments/assets/937445b5-ffc6-4682-9c89-c99cfe05a821" />
+ <br>
+  6. Purged verified decommissioned workstation using the code <code> Remove-ADComputer -Identity "LEGACY-WS-014$" -Confirm:$false </code> in <code> PowerShell </code> <br> <br> <img width="949" height="251" alt="image" src="https://github.com/user-attachments/assets/4d7ac0e5-02f8-4491-b4fb-20d38612ff50" />
+ <br>
+  7. Re-ran the audit query using the code <code> $DaysInactive = 90
+$CutoffDate = (Get-Date).AddDays(-$DaysInactive) Get-ADComputer -Filter {LastLogonDate -lt $CutoffDate -or LastLogonDate -notlike "*"} -Properties LastLogonDate, OperatingSystem, Description | Select-Object Name, Enabled, LastLogonDate, Description | Format-Table -AutoSize </code> <br> <br> <img width="953" height="303" alt="image" src="https://github.com/user-attachments/assets/3610ac7b-4d01-4f7c-b08e-4a9b865db6d2" />
+ <br>
+  <code> LEGACY-WS-014 </code> is now purged successfully, decommissioned, and quarantined
+</details>
+
+### VERIFICATION
+
+*The IT Staff was asked to verify that `LEGACY-WS-014` was successfully decommissioned and quarantined. The IT Staff ran the query:*
+
+```Get-ADComputer -Identity "LEGACY-WS-014" -Properties Enabled, LastLogonDate, Description | Select-Object Name, Enabled, LastLogonDate, Description```
+
+*Which gave the following result:*
+
+<img width="951" height="310" alt="image" src="https://github.com/user-attachments/assets/c463044e-2b55-489e-8e8d-15669728583e" />
+
+*The IT Staff then showed that `LEGACY-WS-014` was safely put inside the OU `Disabled Computers`
+
+<img width="533" height="326" alt="image" src="https://github.com/user-attachments/assets/12592249-133a-4389-ae1a-fc36b8806490" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-10791                                  PRIORITY: Low
+STATUS: CLOSED                                             CATEGORY: Directory Hygiene
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Directory
+
+====================================================================================
+
+###  ENTERPRISE FILE SERVER ARCHITECTURE (SMB SHARE & NTFS PERMISSIONS)
+
+**SCENARIO:** ***In a production Windows Server environment, improper file sharing configurations expose sensitive corporate data to lateral movement and unauthorized modification. Relying on default Windows share settings grants broad access to unauthenticated sessions, while leaving NTFS inheritance intact allows standard domain users to read or traverse folders across unrelated departments. To enforce defense-in-depth, the systems administrator must architect a centralized file repository using dual-layer access control: hardening SMB Share permissions at the network boundary while enforcing explicit NTFS Access Control Lists (ACLs) at the filesystem level.***
+
+**USER CASE:** ***USER CASE: Infrastructure Operations requires a hardened, centralized network file share structure on Active Directory-DC01 (\\ActiveDirectory-DC01\Corporate_Data) to host multi-departmental resources securely. The Tier 2 System Administrator must provision the physical directory tree, strip the insecure default 'Everyone' group from SMB Share permissions in favor of 'Authenticated Users' with Change/Read rights, disable NTFS inheritance to prevent unauthorized cross-department browsing, and assign explicit Administrative and Departmental NTFS permissions.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-10918                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Storage & File Ops
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
+
+SUBJECT: Provision Hardened Corporate File Share with Dual-Layer SMB & NTFS ACLs
+
+DESCRIPTION:
+
+Corporate Operations requests a standardized, hardened network file share structure
+on ActiveDirectory-DC01 (C:\Corporate_Data) to support cross-departmental storage
+with strict security boundaries.
+
+A Tier 2 System Administrator must provision the parent directory and departmental
+subfolders (Operations, Executive_Reports), remove the default Everyone entry
+from the SMB Share permissions list, grant Authenticated Users Change/Read share
+access while reserving Full Control for Domain Admins, disable NTFS permission
+inheritance on the root container, and configure explicit NTFS ACLs adhering to
+the Principle of Least Privilege.
+
+CONSTRAINTS:
+• Must remove the default Everyone security principal from SMB Share permissions.
+• SMB Share layer must restrict standard employees to Change and Read (no Full Control
+at the share level to prevent users from altering permissions over the network).
+• NTFS inheritance must be disabled on the root repository to prevent default Users
+group read-access leakage.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code> and made a new folder called <code> Corporate_Data </code> 
+  2. Added subfolders <code> Operations </code> and <code> Executive_Reports </code> <br> <br> <img width="707" height="387" alt="image" src="https://github.com/user-attachments/assets/840cdc75-da9b-4aae-afb8-ab17049be5c2" />
+ <br>
+  3. Right-clicked <code> Corporate_Data </code> and went to <code> Properties > Sharing > Advanced Sharing > Share this folder </code> and named it <code> Corporate_Data </code> <br> <br> <img width="429" height="299" alt="image" src="https://github.com/user-attachments/assets/af7809a7-58fa-48fa-99fa-abd61c11e6e6" />
+ <br>
+  4. Went to <code> Permissions </code>, removed <code> Everyone </code>, and added <code> Authenticated Users </code> and checked <code> Change </code> and <code> Read </code> <br> <br> <img width="519" height="320" alt="image" src="https://github.com/user-attachments/assets/f7cccb35-bd1f-4a65-a17b-b1b848cdee53" />
+ <br>
+  5. Added <code> Domain Admins </code> and checked <code> Full Control </code> <br> <br> <img width="560" height="323" alt="image" src="https://github.com/user-attachments/assets/9194b981-9c26-4d58-83f7-24bbb67c60c1" />
+ <br>
+  6. Clicked on <code> Security > Advanced Security > Disable Inheritance > Convert inherited permissions into explicit permissions on this object </code> <br> <br> <img width="542" height="331" alt="image" src="https://github.com/user-attachments/assets/c0a6aa29-db16-437b-90e9-36bbcaea414e" />
+ <br>
+  7. Verified that <code> SYSTEM </code>, <code> Administrators </code> and <code> Domain Admins </code> all have <code> Full Control </code> <br> <br> <img width="515" height="329" alt="image" src="https://github.com/user-attachments/assets/34591b4b-3ff8-40ff-841c-f0a2603935c2" />
+ <br>
+  8. Verified that <code> Authenticated Users </code> can only <code> Read and Execute </code>, <code> List contents </code>, and <code> Read </code> with <code> This folder only </code> <br> <br> <img width="623" height="362" alt="image" src="https://github.com/user-attachments/assets/036aa749-b479-47ce-97e6-5709a5e8edae" />
+ <br>
+  9. Went to <code> Operations </code>, right-clicked and went to <code> Properties > Security > Edit > Add </code> then added <code> Sales_Dept_SG </code> with the <code> Modify </code> permission <br> <br> <img width="722" height="378" alt="image" src="https://github.com/user-attachments/assets/d4f540bd-12d6-43de-aa2a-b755a6c806e2" />
+ <br>
+  10. Verified that <code> Executive_Reports </code> is only available to <code> Domain Admins </code> <br> <br> <img width="281" height="323" alt="image" src="https://github.com/user-attachments/assets/1f0291ac-0032-4743-a985-263daf6df7b5" />
+ <br>
+  The dual-laying advanced NFTS security has now been successfully configured
+</details>
+
+### VERIFICATION
+
+*`Kenneth King` has been instructed by the `IT Staff` to test and verify the new dual-layer NTFS security configuration. He logs into his account and types in `\\ActiveDirectory-DC01\Corporate_Data` and successfully can access the folder*
+
+<img width="955" height="419" alt="image" src="https://github.com/user-attachments/assets/875bbe0f-2d10-4df0-a1d8-56fd073c6177" />
+
+*When `Kenneth` clicks on `Operations`, he has access to the folder and its contents*
+
+<img width="1550" height="672" alt="image" src="https://github.com/user-attachments/assets/15e3a469-55b6-42ce-bd85-7a9ab4a3cbc7" />
+
+*However, when `Kenneth` tries to access `Executive_Reports`, he is denied access*
+
+<img width="953" height="415" alt="image" src="https://github.com/user-attachments/assets/7cd3792e-087c-402c-a6ee-e298516c0a07" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-10918                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: Storage & File Ops
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
