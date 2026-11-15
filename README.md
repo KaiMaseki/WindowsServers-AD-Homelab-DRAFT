@@ -1648,7 +1648,7 @@ ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Active Direct
 
 ====================================================================================
 
-###  ENTERPRISE FILE SERVER ARCHITECTURE (SMB SHARE & NTFS PERMISSIONS)
+###  SCENARIO 11: ENTERPRISE FILE SERVER ARCHITECTURE (SMB SHARE & NTFS PERMISSIONS)
 
 **SCENARIO:** ***In a production Windows Server environment, improper file sharing configurations expose sensitive corporate data to lateral movement and unauthorized modification. Relying on default Windows share settings grants broad access to unauthenticated sessions, while leaving NTFS inheritance intact allows standard domain users to read or traverse folders across unrelated departments. To enforce defense-in-depth, the systems administrator must architect a centralized file repository using dual-layer access control: hardening SMB Share permissions at the network boundary while enforcing explicit NTFS Access Control Lists (ACLs) at the filesystem level.***
 
@@ -1735,3 +1735,86 @@ STATUS: CLOSED                                             CATEGORY: Storage & F
 ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
 
 ====================================================================================
+
+### SCENARIO 12: EFFECTIVE PERMISSIONS EVALUATION & INHERITANCE BOUNDARIES
+
+**SCENARIO:** ***When users access shared directories across a Windows network, Windows evaluates two separate permission layers simultaneously: SMB Share permissions (applied at the network entry point) and NTFS permissions (applied at the local filesystem). A common misconfiguration occurs when administrators grant broad Share permissions assuming they override restrictive NTFS permissions—or vice versa—resulting in unexpected access blocks or privilege leaks. To validate access control logic, the systems administrator must evaluate and demonstrate the exact effective permission outcome when conflicting Share and NTFS Access Control Lists (ACLs) intersect.***
+
+**USER CASE:** ***Security Operations has requested a documented verification test on Active Directory-DC01 to confirm that the 'Most Restrictive Wins' rule is properly enforced across network shares. The Tier 2 System Administrator must configure a dedicated test repository (\\ActiveDirectory-DC01\Audit_Verify), assign Full Control at the SMB Share layer while restricting NTFS permissions to Read-only for a standard user account (Kenneth King / kking), verify the computed rights using the Windows Effective Access tool, and validate real-world enforcement from Client01.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11042                                  PRIORITY: Low
+STATUS: OPEN                                               CATEGORY: Security & Compliance
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
+
+SUBJECT: Evaluate & Verify Combined SMB Share vs. NTFS Effective Permissions
+
+DESCRIPTION:
+
+To validate enterprise file server access control behavior, Security Compliance
+requires a documented breakdown and live test of combined SMB Share and NTFS
+permissions.
+
+Specifically, the Tier 2 System Administrator must evaluate the security outcome
+when a standard domain user (kking) is granted Full Control at the SMB Share
+level but restricted to Read at the NTFS folder level, verify the result using
+the Effective Access tab on ActiveDirectory-DC01, and confirm enforcement by
+attempting to read and write data over the network from Client01.
+
+CONSTRAINTS:
+• Test directory must isolate NTFS inheritance so default Users group permissions
+do not skew the evaluation.
+• Evaluation must be verified both via the Windows Effective Access analyzer on
+ActiveDirectory-DC01 and via live UNC access from Client01.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+  1. Logged into <code> DC-01 </code> and created the folder <code> Audit_Verify </code> <br> <br> <img width="698" height="376" alt="image" src="https://github.com/user-attachments/assets/859e26f9-fcfc-48ba-a1b9-82c6131170c5" />
+ <br>
+  2. Right-clicked on <code> Audit_Verify </code> and went to <code> Properties > Sharing > Advanced Sharing > Share this folder </code> and verified it was named <code>Audit_Verify </code> <br> <br> <img width="697" height="365" alt="image" src="https://github.com/user-attachments/assets/446218cc-95c4-4223-8ee5-424ed9d576d8" />
+ <br>
+  3. Clicked <code> Permissions </code> and added <code> Kenneth King </code> with <code> Full Control </code> <br> <br> <img width="301" height="310" alt="image" src="https://github.com/user-attachments/assets/0ad69d0b-d77a-4281-bf4c-23fca4970a46" />
+ <br>
+  4. Went to <code> Security > Advanced > Disable inheritance > Convert inherit permissions into explicit permissions on this object </code> <br> <br> <img width="517" height="321" alt="image" src="https://github.com/user-attachments/assets/82ef3f23-0f88-4236-bd6d-85e8645f4a74" />
+ <br>
+  5. Removed <code> Users </code> from <code> Security </code> and added <code> Kenneth King </code> with <code> Read & execute </code>, <code> List folder contents </code>, and <code> Read </code> permissions <br> <br> <img width="626" height="371" alt="image" src="https://github.com/user-attachments/assets/d6d9f379-7dd9-4ce1-98dd-cf80eab88a1f" />
+ <br>
+  6. Created a <code> txt file </code> called <code> Compliace_Notice.txt </code> with the text <code> "Read only verification text." </code>, then saved it in <code> Audit_Verification </code> <br> <br> <img width="762" height="376" alt="image" src="https://github.com/user-attachments/assets/31e612ec-54d5-4b48-af9c-0fd6ea15cc81" />
+ <br>
+  7. Right-clicked <code> Audit_Verify </code> and went to <code> Properties > Security > Advanced > Effective Access </code> and added <code> Kenneth King </code> <br> <br> <img width="515" height="334" alt="image" src="https://github.com/user-attachments/assets/5a932bfa-7b80-47f6-8a1b-c133d8091764" />
+ <br>
+  8. Went to <code> View Effective Access </code> for <code> Kenneth King </code> and made sure that only <code> Traverse folder/execute file </code>, <code> List folder/read data </code>, <code> Read attributes </code>, and <code> Read extended attributes </code> are all checkmarked while everything else has a cross mark <br> <br> <img width="533" height="337" alt="image" src="https://github.com/user-attachments/assets/16a4fa25-f2bc-42f9-9a00-d4daceec4e2b" />
+ <br>
+  9. Logged into <code> CLIENT-01 </code> as <code> Kenneth King </code>, typed in <code> \\ActiveDirectory-DC01\Audit_Verify </code> and verified that <code> Compliace_Notice.txt </code> can be read and accessed <br> <br> <img width="954" height="413" alt="image" src="https://github.com/user-attachments/assets/45c0aaa1-f9b0-4b3d-af28-10d80b5d25e4" />
+ <br>
+  10. Verified that nothing can be created inside <code> Audit_Verify </code> <br> <br> <img width="577" height="284" alt="image" src="https://github.com/user-attachments/assets/1924316c-913b-491f-8b1c-d1decc79b79a" />
+ <br>
+</details>
+
+### VERIFICATION
+
+*`Kenneth King` is instructed by the `IT Staff` to verify if the new `Effective Permissions and Inheritance` has been set up properly. `Kenneth` logs into his account, types in `\\ActiveDirectory-DC01\Audit_Verify` in `File Explorer`, and is able to read `Compliance_Notice.txt` which says `Read-only verification test.`
+
+<img width="955" height="413" alt="image" src="https://github.com/user-attachments/assets/92344cb9-1bb6-4522-80b5-a741f8e206f2" />
+
+*However, `Kenneth` is unable to create any files inside of the `Audit_Verify` folder*
+
+<img width="952" height="421" alt="image" src="https://github.com/user-attachments/assets/1e858424-b10a-481c-a160-c5ba58ee4f8b" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11042                                  PRIORITY: Low
+STATUS: CLOSED                                             CATEGORY: Security & Compliance
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
+
