@@ -1818,3 +1818,98 @@ ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File 
 
 ====================================================================================
 
+### SCENARIO 13: ISOLATED DEPARTMENTAL VAULT & ACCESS-BASED ENUMERATION (SECURE HR)
+
+**SCNENARIO:** ***Human Resources departments store highly confidential employee records, compensation ledgers, and compliance documentation that must remain strictly inaccessible to general corporate personnel. Leaving default NTFS inheritance intact or relying solely on basic share permissions exposes sensitive directories to unauthorized browsing and directory enumeration. To guarantee total data confidentiality, the systems administrator must provision a dedicated security group, build an isolated directory with disabled NTFS inheritance, strip all non-HR principals, and enable Access-Based Enumeration (ABE) so unauthorized users cannot view or open the folder over the network.***
+
+**USER CASE** ***Human Resources Management requires a locked-down network storage repository on Active Directory-DC01 (\\ActiveDirectory-DC01\Nexus_Shares\HRGroup) exclusively for verified HR staff (such as HR Specialist Deborah Nelson). All other standard corporate employees across Finance, Sales, and Operations (including Aaron English and Kenneth King) must be completely blocked from opening or viewing the HRGroup directory when browsing the corporate network shares from Client01.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11185                                  PRIORITY: High
+STATUS: OPEN                                               CATEGORY: Data Security
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
+SUBJECT: Provision Isolated Secure HR Repository (HRGroup) with Strict Access Controls
+
+DESCRIPTION:
+
+Human Resources requires an isolated network directory named HRGroup inside the
+centralized C:\Nexus_Shares storage structure on ActiveDirectory-DC01.
+Due to strict confidentiality compliance, only verified Human Resources personnel
+may view, open, or modify files inside HRGroup. A Tier 2 System Administrator must
+create a dedicated Global Security Group (HR_Dept), assign verified HR staff to the
+group, disable NTFS inheritance on HRGroup, remove all broad Users and
+Authenticated Users read entries, grant Modify permissions exclusively to HR_Dept
+(alongside SYSTEM and Domain Admins), and verify that unauthorized standard
+employees receive Access Denied or cannot enumerate the directory from Client01.
+
+CONSTRAINTS:
+
+• Directory must be named HRGroup inside C:\Nexus_Shares on ActiveDirectory-DC01.
+• NTFS inheritance must be completely disabled to eliminate inherited read permissions.
+• Access must be restricted strictly via the HR_Dept Global Security Group.
+• Non-HR employees must be completely blocked from opening or viewing folder contents.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+
+  1. Logged into <code> DC-01 </code>, went to <code> Active Directory Users and Computers </code>, and made a new Group called <code> HR_Dept_SG </code> <br> <br> <img width="956" height="392" alt="image" src="https://github.com/user-attachments/assets/8a85a89a-53e5-405a-823c-6685a145a0b1" />
+ <br>
+  2. Added the <code> US HR Department </code> to the Group <br> <br> <img width="268" height="302" alt="image" src="https://github.com/user-attachments/assets/2adb6bdd-4eb1-48cd-9dcf-5d61cfa0a3c3" />
+  3. Went to the <code> C: </code> in <code> File Explorer </code> and made a new folder called <code> HRGroup </code> <br> <br> <img width="713" height="391" alt="image" src="https://github.com/user-attachments/assets/7ee0b700-589b-4e1c-a14b-8ca0c9ea54d6" />
+ <br>
+  4. Created a file called <code> HR-CONFIDENTIAL </code> and put it inside <code> HRGroup </code> <br> <br> <img width="749" height="376" alt="image" src="https://github.com/user-attachments/assets/e54b54bf-35cf-4391-be93-940cb62e5e04" />
+ <br>
+  5. Right-clicked <code> HRGroup </code> and went to <code> Properties > Security > Advanced > Disable inheritance > Convert inherited permissions into explicit permissions on this object </code> <br> <br> <img width="704" height="366" alt="image" src="https://github.com/user-attachments/assets/b26efb65-e149-4c35-8a92-756e6c9ad523" />
+ <br>
+ 6. Removed <code> Users </code>, <code> Authenticated Users </code>, and <code> CREATOR OWNER </code> while adding <code> Domain Admins </code> with <code> Full Control </code> <br> <br> <img width="525" height="336" alt="image" src="https://github.com/user-attachments/assets/94e1e84c-203c-4589-b992-c8d77020fec6" />
+ <br>
+ 7. Added <code> HR_Dept_SG </code> as a Principal with <code> Read & execute </code>, <code> List folder contents </code>, and <code> Read </code>, and <code> Write </code> on <code> This folder, subfolder, and files </code> <br> <br> <img width="617" height="383" alt="image" src="https://github.com/user-attachments/assets/cb35a1bf-cdb2-4f9a-a799-5343e31351ce" />
+ <br>
+ 8. Went to <code> Server Manager > File and Storage Services > Shares </code> <br> <br> <img width="956" height="413" alt="image" src="https://github.com/user-attachments/assets/3ef7675b-529a-4367-9a6a-421423267d0d" />
+ <br>
+ 9. Right-clicked <code> Nexus_Shares </code> and went to <code> Properties > Settings </code>, then checked <code> Enable access-based enumeration </code> and clicked <code> Apply </code> <br> <br> <img width="958" height="413" alt="image" src="https://github.com/user-attachments/assets/2d7d9e46-adfd-4698-89e8-9b2908c67ffc" />
+ <br>
+
+ The folder now has access-based enumeration configured.
+</details>
+
+### VERIFICATION
+
+*`Aaron English` is instructed by the `IT Staff` to log into his account to verify the new `Access-Based Enumeration` settings. `Aaron` logs in and types in `\\ActiveDirectory-DC01\Nexus_Shares` in `File Explorer`. He only sees `Sales` and does not see the `HRGroup` folder
+
+<img width="958" height="409" alt="image" src="https://github.com/user-attachments/assets/5d6c8da3-129c-4e9e-9e3f-12eb4b50bcdb" />
+
+*When `Aaron` tries to type in `\\ActiveDirectory-DC01\Nexus_Shares\HRGroup`, the error `Windows cannot access \\ActiveDirectory-DC01\Nexus_Shares\HRGroup` showing the new security and account-based enumeration is working as intended*
+
+<img width="952" height="418" alt="image" src="https://github.com/user-attachments/assets/e0bc8e4c-0f10-4797-93ee-8bd728389a9d" />
+
+*Later, `Mary Garcia` is instructed by the `IT Staff` is log into her account to try and access the new HR folder. She logs in, types in `\\ActiveDirectory-DC01\Nexus_Shares` and is able to successfully see `HRGroup`*
+
+<img width="957" height="411" alt="image" src="https://github.com/user-attachments/assets/3ed19938-ab0f-4141-b7ea-11b294663c92" />
+
+*`Mary` can also view the file `HR_CONFIDENTIAL`*
+
+<img width="956" height="412" alt="image" src="https://github.com/user-attachments/assets/f62fd001-55f1-4229-8b84-28309c4bc07a" />
+
+*As well as type `\\ActiveDirectory-DC01\Nexus_Shares\HRGroup` to view the folder*
+
+<img width="575" height="281" alt="image" src="https://github.com/user-attachments/assets/21725d10-0b6d-4b06-8018-97cf865a8633" />
+
+<img width="571" height="299" alt="image" src="https://github.com/user-attachments/assets/194209fb-f023-4fb1-aefb-3e3d79eab356" />
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11185                                  PRIORITY: High
+STATUS: CLOSED                                             CATEGORY: Data Security
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
