@@ -1913,3 +1913,50 @@ STATUS: CLOSED                                             CATEGORY: Data Securi
 ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
 
 ====================================================================================
+
+### SCENARIO 14: THIRD-PARTY VENDOR WRITE-ONLY DROP BOX 
+
+**SCENARIO:** ***Organizations frequently collaborate with external contractors and third-party vendors who must deliver project reports or audit files onto an internal file server. Granting standard Modify or Read/Write permissions exposes existing sensitive submissions from other vendors or internal teams to unauthorized viewing, copying, or tampering. To enforce strict zero-trust boundaries, the systems administrator must provision an isolated contractor identity and configure granular Special NTFS Permissions (Write-Only / Drop Box) that allow file uploads while completely blocking directory listing, file reading, and server browsing.***
+
+**USER CASE:** ***External compliance auditor Marcus Vance (contractor account: mvance) requires a temporary, secure drop box directory on Active Directory-DC01 (\\ActiveDirectory-DC01\VendorFiles) to upload quarterly security audit deliverables. The Tier 2 System Administrator must create a dedicated contractor account and security group, provision the VendorFiles share, strip all default inheritance and broad domain read rights, and configure Special NTFS Write-Only permissions so Marcus Vance can deposit files from Client01 without being able to list, open, or browse any files inside VendorFiles or anywhere else on the server.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11309                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: External Access & Security
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
+
+SUBJECT: Provision Write-Only Vendor Drop Box (VendorFiles) with Special NTFS ACLs
+
+DESCRIPTION:
+
+Operations has onboarded an external third-party contractor ('Marcus Vance',
+sAMAccountName: mvance) who requires a temporary upload location on
+ActiveDirectory-DC01 (C:\Nexus_Shares\VendorFiles) to submit project reports.
+To prevent cross-contamination or unauthorized browsing of existing server data,
+the repository must function strictly as a write-only drop box. A Tier 2 System
+Administrator must provision a restricted contractor account (mvance) and security
+group (External_Vendors), share VendorFiles directly over SMB so the contractor
+does not traverse parent shares, disable NTFS inheritance, and assign granular
+Special NTFS permissions (Create files / write data on This folder only) while
+denying/omitting List folder / read data permissions.
+
+CONSTRAINTS:
+
+• External contractor must be provisioned as a dedicated, isolated domain account
+(mvance) with zero membership in departmental security groups.
+• Directory must be shared directly as \\ActiveDirectory-DC01\VendorFiles to
+isolate the entry point from parent directories.
+• Contractor must be able to upload/paste files into VendorFiles from Client01,
+but must receive Access Denied when attempting to list contents or read files.
+
+====================================================================================
+
+ <details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+   1. Logged into <code> DC-01 </code>, went to <code> Active Directory Users and Computers </code>
+</details> 
