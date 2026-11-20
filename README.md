@@ -1958,5 +1958,9 @@ but must receive Access Denied when attempting to list contents or read files.
 
  <details>
   <summary> <h4> RESOLUTION </h4>  </summary>
-   1. Logged into <code> DC-01 </code>, went to <code> Active Directory Users and Computers </code>
+   1. Logged into <code> DC-01 </code>, went to <code> Active Directory Users and Computers </code>, made an OU called <code> External Contractors </code>, and made a new group called <code> External_Contractors_SG </code> <br> <br> <img width="956" height="416" alt="image" src="https://github.com/user-attachments/assets/c72e21f7-5b1d-4121-affc-4885dfdd7ad6" />
+ <br>
+   2. Made a new user named <code> Mike Vance </code> and moved him into <code> External_Contractors_SG </code>
+   3. Made a new folder under the <code> C: </code> called <code> Vendor Files </code> and added a file called <code> Confidential_Vendor_Audit.txt </code>
+   4. 
 </details> 
