@@ -1996,7 +1996,9 @@ ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File 
 
 ### SCENARIO 15: ACCESS-BASED ENUMERATION (DYNAMIC FOLDER VISIBILITY)
 
-**SCENARIO:** ***By default, when a user connects to a shared parent folder on a Windows file server, Windows displays every subfolder inside it—even folders the user does not have permission to open. Showing restricted folders (like Finance, HR, or Executive directories) invites curiosity, clutter, and unnecessary Help Desk tickets when users click them and get "Access Denied." To hide restricted folders automatically, the systems administrator enables Access-Based Enumeration (ABE) on the SMB share so users only see the specific folders they have NTFS read permissions to access.***
+**SCENARIO:** ***By default, when a user connects to a shared parent folder on a Windows file server, Windows displays every subfolder inside it—even folders the user does not have permission to open. Showing restricted folders (like Finance, HR, or Executive directories) invites clutter and unnecessary Help Desk tickets when users click them and get "Access Denied." To hide restricted folders automatically, the systems administrator enables Access-Based Enumeration (ABE) on the SMB share so users only see the specific folders they have NTFS read permissions to access.***
+
+**USER CASE:** ***Standard employees across different departments connect to the centralized shared directory on ActiveDirectory-DC01 (`\\ActiveDirectory-DC01\Nexus_Shares`). Currently, a Sales representative like Kenneth King can see restricted departmental folders such as `HRGroup` even though he cannot open them. The Tier 2 System Administrator must enable Access-Based Enumeration on the `Nexus_Shares` SMB share via Server Manager on `ActiveDirectory-DC01` and verify from `Client01` that `Kenneth King` only sees the folders he is authorized to access.***
 
 **SUPPORT TICKET**
 
@@ -2011,36 +2013,36 @@ ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File 
 SUBJECT: Enable Access-Based Enumeration (ABE) on Nexus_Shares
 
 DESCRIPTION:
+Departmental managers report that employees browsing `\\ActiveDirectory-DC01\Nexus_Shares` 
+can view the folder names of restricted directories belonging to other departments 
+(such as `HRGroup`), resulting in confusion and repeated Access Denied prompts.
 
-Departmental managers report that employees browsing \\ActiveDirectory-DC01\Nexus_Shares
-can view the folder names of restricted directories belonging to other departments
-(such as HRGroup), resulting in confusion and repeated Access Denied prompts.
-A Tier 2 System Administrator must connect to ActiveDirectory-DC01, open Server
-Manager File and Storage Services, enable Access-Based Enumeration on the Nexus_Shares
-SMB share, and verify from Client01 that unauthorized folders are dynamically hidden
-for standard users (such as Kenneth King / kking) while authorized folders remain
+A Tier 2 System Administrator must connect to `ActiveDirectory-DC01`, open Server 
+Manager File and Storage Services, enable Access-Based Enumeration on the `Nexus_Shares` 
+SMB share, and verify from `Client01` that unauthorized folders are dynamically hidden 
+for standard users (such as `Kenneth King` / `kking`) while authorized folders remain 
 visible.
 
 CONSTRAINTS:
-
-• Access-Based Enumeration must be configured on the Nexus_Shares SMB share on DC01.
-• Existing NTFS permissions on Sales and HRGroup must remain intact.
-• Verification must confirm HRGroup is hidden from kking on Client01 while Sales remains visible.
+- Access-Based Enumeration must be configured on the `Nexus_Shares` SMB share on `DC01`.
+- Existing NTFS permissions on `Sales` and `HRGroup` must remain intact.
+- Verification must confirm `HRGroup` is hidden from `kking` on `Client01` while `Sales` remains visible.
 
 ====================================================================================
 
-<details>
+ <details>
   <summary> <h4> RESOLUTION </h4>  </summary>
    1. Logged into <code> ActiveDirectory-DC01 </code> and opened <code> Server Manager > File and Storage Services > Shares </code> <br>
    2. Right-clicked <code> Nexus_Shares </code> and selected <code> Properties > Settings </code> <br>
-   3. Checked <code> Enable access-based enumeration </code> and clicked <code> Apply </code> and <code> OK </code> <br>
+   3. Checked <code> Enable access-based enumeration </code> and clicked <code> Apply </code> and <code> OK </code> <br> <br> <img width="948" height="413" alt="image" src="https://github.com/user-attachments/assets/6f754467-f3b6-4240-8035-9ffadc22cf1b" />
+ <br>
 </details>
 
 ### VERIFICATION
 
 *`Kenneth King` (`kking`) is instructed by the `IT Staff` to log into `Client01` and browse to `\\ActiveDirectory-DC01\Nexus_Shares` in `File Explorer`. With Access-Based Enumeration enabled, `Kenneth` can see and open the `Sales` folder, while restricted folders like `HRGroup` are completely hidden from his view*
 
-<!-- Insert verification screenshot here -->
+<img width="958" height="416" alt="image" src="https://github.com/user-attachments/assets/d99b81e1-f629-40a3-85a9-b17108e4606a" />
 
 ### SUPPORT TICKET CLOSED
 
