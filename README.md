@@ -1958,9 +1958,96 @@ but must receive Access Denied when attempting to list contents or read files.
 
  <details>
   <summary> <h4> RESOLUTION </h4>  </summary>
-   1. Logged into <code> DC-01 </code>, went to <code> Active Directory Users and Computers </code>, made an OU called <code> External Contractors </code>, and made a new group called <code> External_Contractors_SG </code> <br> <br> <img width="956" height="416" alt="image" src="https://github.com/user-attachments/assets/c72e21f7-5b1d-4121-affc-4885dfdd7ad6" />
+   1. Logged into <code> DC-01 </code>, went to <code> Active Directory Users and Computers </code>, made an OU called <code> External Contractors </code>, and made a new group called <code> External_Contractors_SG </code> 
+   2. Made a new user named <code> Mike Vance </code> and moved him into <code> External_Contractors_SG </code> <br> <br> <img width="613" height="347" alt="image" src="https://github.com/user-attachments/assets/f4e3c1d6-528d-4f29-ae65-39938aefb11a" />
  <br>
-   2. Made a new user named <code> Mike Vance </code> and moved him into <code> External_Contractors_SG </code>
-   3. Made a new folder under the <code> C: </code> called <code> Vendor Files </code> and added a file called <code> Confidential_Vendor_Audit.txt </code>
-   4. 
-</details> 
+   3. Made a new folder under the <code> C: </code> called <code> Vendor Files </code> and added a file called <code> Confidential_Vendor_Audit.txt </code> <img width="773" height="352" alt="image" src="https://github.com/user-attachments/assets/c43068f2-864b-4a69-ad89-b5aafddfb0bd" />
+
+   4. Right-clicked <code> Vendor Files </code> and went to <code> Properties > Sharing > Advanced Sharing > Share this folder </code> and changed the Share name to <code> VendorFiles </code> <br>
+   5. Clicked <code> Permissions </code>, removed <code> Everyone </code>, added <code> External_Vendors_SG </code> with <code> Change </code> and <code> Read </code> permissions, and added <code> Domain Admins </code> with <code> Full Control </code> <br>
+   6. Went to <code> Security > Advanced > Disable inheritance > Convert inherited permissions into explicit permissions on this object </code> <br>
+   7. Removed <code> Users </code>, <code> Authenticated Users </code>, and <code> CREATOR OWNER </code> while leaving <code> SYSTEM </code> and <code> Administrators </code> / <code> Domain Admins </code> <br>
+   8. Clicked <code> Add > Select a principal </code>, added <code> External_Contractors_SG </code>, set <code> Applies to: This folder only </code>, clicked <code> Show advanced permissions </code>, and checked only <code> Create files / write data </code> and <code> Create folders / append data </code> <br> <br> <img width="713" height="383" alt="image" src="https://github.com/user-attachments/assets/5c4045fc-aaaa-4ea5-9729-e16d97f00aa1" />
+ <br>
+</details>
+
+### VERIFICATION
+
+*`Mike Vance` is instructed by the `IT Staff` to log into his account on `Client01` to test the new `VendorFiles` drop box. `Mike` creates a test file called `Audit_Upload.txt` on his Desktop and successfully copies it to `\\ActiveDirectory-DC01\VendorFiles\`*
+
+<img width="959" height="381" alt="image" src="https://github.com/user-attachments/assets/d3feb6df-4fed-4283-a254-11f15f15eea2" />
+
+
+*However, when `Mike` attempts to open `\\ActiveDirectory-DC01\VendorFiles` in `File Explorer` or list its contents, Windows blocks him with `Access Denied`, confirming he cannot view `Confidential_Vendor_Audit.txt` or browse the server*
+
+<img width="959" height="392" alt="image" src="https://github.com/user-attachments/assets/3f6e9edd-81d8-47a9-bf63-de2c923bacd2" />
+
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11309                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: External Access & Security
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
+
+
+### SCENARIO 15: ACCESS-BASED ENUMERATION (DYNAMIC FOLDER VISIBILITY)
+
+**SCENARIO:** ***By default, when a user connects to a shared parent folder on a Windows file server, Windows displays every subfolder inside it—even folders the user does not have permission to open. Showing restricted folders (like Finance, HR, or Executive directories) invites curiosity, clutter, and unnecessary Help Desk tickets when users click them and get "Access Denied." To hide restricted folders automatically, the systems administrator enables Access-Based Enumeration (ABE) on the SMB share so users only see the specific folders they have NTFS read permissions to access.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11420                                  PRIORITY: Low
+STATUS: OPEN                                               CATEGORY: File Server & Access
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
+
+SUBJECT: Enable Access-Based Enumeration (ABE) on Nexus_Shares
+
+DESCRIPTION:
+
+Departmental managers report that employees browsing \\ActiveDirectory-DC01\Nexus_Shares
+can view the folder names of restricted directories belonging to other departments
+(such as HRGroup), resulting in confusion and repeated Access Denied prompts.
+A Tier 2 System Administrator must connect to ActiveDirectory-DC01, open Server
+Manager File and Storage Services, enable Access-Based Enumeration on the Nexus_Shares
+SMB share, and verify from Client01 that unauthorized folders are dynamically hidden
+for standard users (such as Kenneth King / kking) while authorized folders remain
+visible.
+
+CONSTRAINTS:
+
+• Access-Based Enumeration must be configured on the Nexus_Shares SMB share on DC01.
+• Existing NTFS permissions on Sales and HRGroup must remain intact.
+• Verification must confirm HRGroup is hidden from kking on Client01 while Sales remains visible.
+
+====================================================================================
+
+<details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+   1. Logged into <code> ActiveDirectory-DC01 </code> and opened <code> Server Manager > File and Storage Services > Shares </code> <br>
+   2. Right-clicked <code> Nexus_Shares </code> and selected <code> Properties > Settings </code> <br>
+   3. Checked <code> Enable access-based enumeration </code> and clicked <code> Apply </code> and <code> OK </code> <br>
+</details>
+
+### VERIFICATION
+
+*`Kenneth King` (`kking`) is instructed by the `IT Staff` to log into `Client01` and browse to `\\ActiveDirectory-DC01\Nexus_Shares` in `File Explorer`. With Access-Based Enumeration enabled, `Kenneth` can see and open the `Sales` folder, while restricted folders like `HRGroup` are completely hidden from his view*
+
+<!-- Insert verification screenshot here -->
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11420                                  PRIORITY: Low
+STATUS: CLOSED                                             CATEGORY: File Server & Access
+ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
+
+====================================================================================
