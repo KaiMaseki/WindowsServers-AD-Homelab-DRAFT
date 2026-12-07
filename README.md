@@ -2338,4 +2338,65 @@ ASSIGNED TO: System Administrator                          SYSTEM: Active Direct
 
 ====================================================================================
 
+### SCENARIO 20: DISASTER RECOVERY & SYSTEM STATE BACKUP ARCHITECTURE
+
+**SCENARIO:** ***In an enterprise Active Directory environment, accidental deletion of critical Organizational Units, corrupted Group Policy Objects, or a catastrophic hardware failure on a Domain Controller can bring authentication and network operations across the entire company to a standstill. To ensure business continuity and meet strict Recovery Time Objectives (RTO), systems administrators implement automated System State backups using Windows Server Backup—capturing the Active Directory database (`ntds.dit`), SYSVOL share, Registry, and Boot files onto a dedicated secondary storage volume.***
+
+**USER CASE:** ***IT Governance requires implementing an automated Disaster Recovery backup strategy for `ActiveDirectory-DC01` before moving the domain controller into production sign-off. The System Administrator must attach a dedicated secondary backup disk (`E:\`) to `ActiveDirectory-DC01`, install the native `Windows-Server-Backup` feature via PowerShell, execute a full System State backup using `wbadmin` to archive `ntds.dit` and `SYSVOL`, and verify via `wbadmin get versions` that a valid, recoverable Active Directory backup snapshot is stored off-volume.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-12014                                  PRIORITY: Critical
+STATUS: OPEN                                               CATEGORY: Disaster Recovery & Continuity
+ASSIGNED TO: System Administrator                          SYSTEM: Windows Server Backup (wbadmin)
+
+====================================================================================
+
+SUBJECT: Implement System State Backup Architecture for ActiveDirectory-DC01
+
+DESCRIPTION:
+To protect the `nexus.local` Active Directory database (`ntds.dit`), SYSVOL directory, 
+and domain configuration against corruption or accidental object deletion, a 
+dedicated System State backup solution must be deployed on `ActiveDirectory-DC01`.
+
+A System Administrator must provision a secondary virtual disk (`E:\`) for isolated 
+backup storage, install the `Windows-Server-Backup` server feature, execute an 
+initial full System State backup targeting `E:\`, and verify the backup catalog 
+and recoverable version metadata via `wbadmin`.
+
+CONSTRAINTS:
+- Backups must be written to a dedicated non-OS volume (`E:\`), never to the `C:\` system drive.
+- Backup scope must explicitly capture the full `SystemState` (Active Directory, SYSVOL, Registry).
+- Recovery catalog must be verified via CLI (`wbadmin get versions`).
+
+====================================================================================
+
+### RESOLUTION
+
+1. Provisioned and attached a dedicated secondary virtual disk (<code> E:\ </code>, labeled <code> AD_Backups </code>) to <code> ActiveDirectory-DC01 </code> and formatted it as NTFS in Disk Management
+2. Opened an elevated PowerShell console on <code> ActiveDirectory-DC01 </code> and installed the native backup role via <code> Install-WindowsFeature -Name Windows-Server-Backup </code>
+3. Executed a full System State backup targeting the isolated backup drive using <code> wbadmin start systemstatebackup -backuptarget:E: -quiet </code>
+4. Confirmed that the Active Directory database (<code> ntds.dit </code>), <code> SYSVOL </code> share, and system registry completed archiving with zero errors
+5. Verified backup catalog integrity and recovery eligibility by running <code> wbadmin get versions </code>
+
+ <details>
+  <summary> <h3> SCREENSHOTS </h3>  </summary>
+   <!-- Insert screenshots here -->
+</details>
+
+### VERIFICATION
+
+*Running `wbadmin get versions` on `ActiveDirectory-DC01` confirms a valid backup version stored on volume `E:` (`AD_Backups`) with `Can Recover: System State` enabled for authoritative/non-authoritative Active Directory restoration*
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-12014                                  PRIORITY: Critical
+STATUS: CLOSED                                             CATEGORY: Disaster Recovery & Continuity
+ASSIGNED TO: System Administrator                          SYSTEM: Windows Server Backup (wbadmin)
+
+====================================================================================
 
