@@ -2105,11 +2105,28 @@ CONSTRAINTS:
    5. Exited <code> ntdsutil </code> and ran <code> net start ntds </code> to bring Active Directory Domain Services back online <br>
 </details>
 
+<details>
+  <summary> <h3> SCREENSHOTS </h3>   </summary>
+<img width="941" height="389" alt="image" src="https://github.com/user-attachments/assets/38c985c5-7b1e-42e9-953c-b21102a5cc69" /> <br> <br>
+
+<img width="956" height="234" alt="image" src="https://github.com/user-attachments/assets/d28e96b8-757e-4b34-b6ef-516d7c7c8e12" /> <br> <br>
+
+<img width="956" height="236" alt="image" src="https://github.com/user-attachments/assets/8ae23575-44ca-4638-aeb7-acd2984fdaeb" /> <br> <br>
+
+<img width="956" height="392" alt="image" src="https://github.com/user-attachments/assets/874311bd-2e5a-4288-b614-2e243a90daed" /> <br> <br>
+
+<img width="944" height="388" alt="image" src="https://github.com/user-attachments/assets/09ee6f95-39e2-4c72-91c0-9b5aca560c0e" />
+
+</details>
+
 ### VERIFICATION
 
 *The `System Administrator` reviews the `ntdsutil` terminal output on `ActiveDirectory-DC01`, confirming that the physical `integrity` check returned `Integrity check successful` and the `semantic database analysis` completed with `0 errors` before restarting the `NTDS` service*
 
-<!-- Insert verification screenshot here -->
+<img width="956" height="392" alt="image" src="https://github.com/user-attachments/assets/874311bd-2e5a-4288-b614-2e243a90daed" />
+
+<img width="944" height="388" alt="image" src="https://github.com/user-attachments/assets/09ee6f95-39e2-4c72-91c0-9b5aca560c0e" />
+
 
 ### SUPPORT TICKET CLOSED
 
