@@ -2257,12 +2257,16 @@ CONSTRAINTS:
 
  <details>
   <summary> <h3> SCREENSHOTS </h3>  </summary>
-   <!-- Insert screenshots here -->
+   <img width="956" height="386" alt="image" src="https://github.com/user-attachments/assets/5dbdd87b-a514-4adc-85dc-29de0109ea4a" /> <br> <br>
 </details>
 
 ### VERIFICATION
 
 *On `Client01`, an interactive sign-in attempt using external contractor credentials (`Mike Vance` / `mvance`) is immediately blocked at the Windows logon screen with the message: `The sign-in method you're trying to use isn't allowed. For more info, contact your network administrator.`*
+
+<img width="930" height="392" alt="image" src="https://github.com/user-attachments/assets/8dbd8bef-ef35-4131-9c38-f1f571e52581" />
+<img width="1597" height="672" alt="image" src="https://github.com/user-attachments/assets/95d9b11a-dee9-49d0-be24-85bed9669441" />
+
 
 ### SUPPORT TICKET CLOSED
 
@@ -2274,3 +2278,65 @@ ASSIGNED TO: System Administrator                          SYSTEM: Group Policy 
 
 ====================================================================================
 
+### SCENARIO 19: FINE-GRAINED PASSWORD POLICIES (FGPP)
+
+**SCENARIO:** ***By default, Active Directory enforces a single domain-wide password policy through the Default Domain Policy GPO. However, privileged accounts—such as IT Administrators and Domain Admins—carry far higher risk than standard employees and require stricter authentication standards (longer minimum password length, shorter maximum password age, and tighter account lockout thresholds). Instead of forcing 16-character passwords on regular staff, administrators use Password Settings Objects (PSOs) in the Active Directory Administrative Center (ADAC) to apply strict password rules exclusively to privileged security groups.***
+
+**USER CASE:** ***Security Governance requires enforcing a stricter password policy for all IT staff (`IT_Admins_SG`) without impacting standard domain users. The System Administrator must open the Active Directory Administrative Center (`dsac.exe`) on `ActiveDirectory-DC01`, create a Password Settings Object named `PSO_IT_Admins_Strict` requiring a 16-character minimum length and a 3-attempt lockout threshold, link it directly to `IT_Admins_SG`, and verify via PowerShell (`Get-ADUserResultantPasswordPolicy`) that an IT administrator account inherits the 16-character policy while a standard employee remains on the baseline domain policy.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11822                                  PRIORITY: High
+STATUS: OPEN                                               CATEGORY: Identity & Access Governance
+ASSIGNED TO: System Administrator                          SYSTEM: Active Directory Administrative Center (ADAC)
+
+====================================================================================
+
+SUBJECT: Enforce 16-Character Fine-Grained Password Policy for IT Administrators
+
+DESCRIPTION:
+To mitigate brute-force and credential-stuffing risks against privileged accounts, 
+Information Security requires a Fine-Grained Password Policy applied exclusively 
+to members of `IT_Admins_SG`.
+
+A System Administrator must create a Password Settings Object (`PSO_IT_Admins_Strict`) 
+in the Active Directory Administrative Center (`dsac.exe`) on `ActiveDirectory-DC01` 
+with a 16-character minimum password length, 60-day maximum password age, 24-password 
+history, and a 3-attempt lockout threshold, assign Precedence `10`, link it to 
+`IT_Admins_SG`, and verify the resultant policy via PowerShell.
+
+CONSTRAINTS:
+- Must be implemented via a Password Settings Object (PSO) in ADAC, not by modifying the Default Domain Policy.
+- Policy must apply strictly to the `IT_Admins_SG` Global Security Group.
+- Standard employees must remain unaffected by the 16-character requirement.
+
+====================================================================================
+
+### RESOLUTION
+
+1. Logged into <code> ActiveDirectory-DC01 </code> and launched <code> Active Directory Administrative Center </code> (<code> dsac.exe </code>)
+2. Navigated to <code> nexus (local) > System > Password Settings Container </code> and created a new Password Settings Object named <code> PSO_IT_Admins_Strict </code>
+3. Configured Precedence <code> 10 </code>, a <code> 16 </code>-character minimum password length, <code> 24 </code>-password history, <code> 60 </code>-day maximum password age, and an account lockout threshold of <code> 3 </code> invalid attempts
+4. Linked <code> PSO_IT_Admins_Strict </code> directly to the <code> IT_Admins_SG </code> Global Security Group under <code> Directly Applies To </code>
+5. Executed <code> Get-ADUserResultantPasswordPolicy </code> in PowerShell to verify policy inheritance on privileged vs. standard accounts
+
+ <details>
+  <summary> <h3> SCREENSHOTS </h3>  </summary>
+   <!-- Insert screenshots here -->
+</details>
+
+### VERIFICATION
+
+*Running `Get-ADUserResultantPasswordPolicy` on `ActiveDirectory-DC01` confirms that members of `IT_Admins_SG` inherit `PSO_IT_Admins_Strict` (`MinPasswordLength: 16`, `LockoutThreshold: 3`), while standard users outside the group return no PSO override and remain governed by the Default Domain Policy*
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11822                                  PRIORITY: High
+STATUS: CLOSED                                             CATEGORY: Identity & Access Governance
+ASSIGNED TO: System Administrator                          SYSTEM: Active Directory Administrative Center (ADAC)
+
+====================================================================================
