@@ -2299,17 +2299,17 @@ SUBJECT: Enforce 16-Character Fine-Grained Password Policy for IT Administrators
 DESCRIPTION:
 To mitigate brute-force and credential-stuffing risks against privileged accounts, 
 Information Security requires a Fine-Grained Password Policy applied exclusively 
-to members of `IT_Admins_SG`.
+to members of `Tier1_HelpDesk`.
 
 A System Administrator must create a Password Settings Object (`PSO_IT_Admins_Strict`) 
 in the Active Directory Administrative Center (`dsac.exe`) on `ActiveDirectory-DC01` 
 with a 16-character minimum password length, 60-day maximum password age, 24-password 
 history, and a 3-attempt lockout threshold, assign Precedence `10`, link it to 
-`IT_Admins_SG`, and verify the resultant policy via PowerShell.
+`Tier1_HelpDesk`, and verify the resultant policy via PowerShell.
 
 CONSTRAINTS:
 - Must be implemented via a Password Settings Object (PSO) in ADAC, not by modifying the Default Domain Policy.
-- Policy must apply strictly to the `IT_Admins_SG` Global Security Group.
+- Policy must apply strictly to the `Tier1_HelpDesk` Global Security Group.
 - Standard employees must remain unaffected by the 16-character requirement.
 
 ====================================================================================
@@ -2322,14 +2322,11 @@ CONSTRAINTS:
 4. Linked <code> PSO_IT_Admins_Strict </code> directly to the <code> IT_Admins_SG </code> Global Security Group under <code> Directly Applies To </code>
 5. Executed <code> Get-ADUserResultantPasswordPolicy </code> in PowerShell to verify policy inheritance on privileged vs. standard accounts
 
- <details>
-  <summary> <h3> SCREENSHOTS </h3>  </summary>
-   <!-- Insert screenshots here -->
-</details>
-
 ### VERIFICATION
 
 *Running `Get-ADUserResultantPasswordPolicy` on `ActiveDirectory-DC01` confirms that members of `IT_Admins_SG` inherit `PSO_IT_Admins_Strict` (`MinPasswordLength: 16`, `LockoutThreshold: 3`), while standard users outside the group return no PSO override and remain governed by the Default Domain Policy*
+
+<img width="941" height="372" alt="image" src="https://github.com/user-attachments/assets/5033fa3f-a252-4163-9aab-502a5857ddfe" />
 
 ### SUPPORT TICKET CLOSED
 
@@ -2340,3 +2337,5 @@ STATUS: CLOSED                                             CATEGORY: Identity & 
 ASSIGNED TO: System Administrator                          SYSTEM: Active Directory Administrative Center (ADAC)
 
 ====================================================================================
+
+
