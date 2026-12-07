@@ -2053,3 +2053,70 @@ STATUS: CLOSED                                             CATEGORY: File Server
 ASSIGNED TO: Tier 2 System Admin                           SYSTEM: Windows File Server
 
 ====================================================================================
+
+### ADVANCED CAPSTONE SCENARIOS
+
+These concluding scenarios act as capstone tasks, focusing on deeper system administration concepts such as permission delegation, password policies, and directory recovery.
+
+### SCENARIO 16: ACTIVE DIRECTORY DATABASE INTEGRITY CHECKS (NTDSUTIL)
+
+### SCENARIO 16: ACTIVE DIRECTORY DATABASE INTEGRITY CHECKS (NTDSUTIL)
+
+**SCENARIO:** ***Active Directory stores all domain user accounts, groups, computer objects, and policies inside a single database file named `ntds.dit`. Over time, unexpected power loss, storage glitches, or heavy directory changes can cause low-level database corruption. Because the Active Directory Domain Services (NTDS) service locks `ntds.dit` while the Domain Controller is running normally, an administrator must temporarily stop the NTDS service and use the built-in `ntdsutil` command-line tool to inspect the physical file integrity and run a semantic database analysis without damaging live records.***
+
+**USER CASE:** ***Following routine virtual infrastructure maintenance on `ActiveDirectory-DC01`, the administrator must perform a proactive health check on the `nexus.local` directory database (`C:\Windows\NTDS\ntds.dit`). Using an elevated Command Prompt on `ActiveDirectory-DC01`, the administrator must temporarily stop the Active Directory Domain Services service, run `ntdsutil` file integrity and semantic database checks to confirm zero corruption, and restart the NTDS service cleanly.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11510                                  PRIORITY: Low
+STATUS: OPEN                                               CATEGORY: Directory Maintenance
+ASSIGNED TO: System Administrator                          SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: Perform Active Directory Database Integrity & Semantic Analysis (ntdsutil)
+
+DESCRIPTION:
+Routine maintenance requires verifying the health and structural integrity of the 
+Active Directory database (`ntds.dit`) on `ActiveDirectory-DC01`.
+
+A System Administrator must open an elevated terminal on `ActiveDirectory-DC01`, 
+temporarily stop the `NTDS` service so the database is unlocked for offline inspection, 
+execute `ntdsutil` file integrity and semantic database analysis checks (`go`), 
+confirm zero errors are reported, and restart the `NTDS` service to restore domain 
+authentication.
+
+CONSTRAINTS:
+- Must be executed locally on `ActiveDirectory-DC01` from an elevated Command Prompt.
+- The `NTDS` service must be restarted immediately after the checks complete so 
+  `Client01` authentication is not interrupted.
+- Do not run destructive repair commands unless actual corruption is detected.
+
+====================================================================================
+
+ <details>
+  <summary> <h4> RESOLUTION </h4>  </summary>
+   1. Logged into <code> ActiveDirectory-DC01 </code> and opened <code> Command Prompt </code> as Administrator <br>
+   2. Ran <code> net stop ntds </code> and confirmed with <code> Y </code> to temporarily stop Active Directory Domain Services and unlock <code> ntds.dit </code> <br>
+   3. Launched <code> ntdsutil </code>, ran <code> activate instance ntds </code>, entered <code> files </code>, and executed <code> integrity </code> to verify physical database health <br>
+   4. Returned to the main prompt, entered <code> semantic database analysis </code>, enabled <code> verbose on </code>, and ran <code> go </code> to verify logical object consistency <br>
+   5. Exited <code> ntdsutil </code> and ran <code> net start ntds </code> to bring Active Directory Domain Services back online <br>
+</details>
+
+### VERIFICATION
+
+*The `System Administrator` reviews the `ntdsutil` terminal output on `ActiveDirectory-DC01`, confirming that the physical `integrity` check returned `Integrity check successful` and the `semantic database analysis` completed with `0 errors` before restarting the `NTDS` service*
+
+<!-- Insert verification screenshot here -->
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11510                                  PRIORITY: Low
+STATUS: CLOSED                                             CATEGORY: Directory Maintenance
+ASSIGNED TO: System Administrator                          SYSTEM: Active Directory
+
+====================================================================================
