@@ -2137,3 +2137,140 @@ STATUS: CLOSED                                             CATEGORY: Directory M
 ASSIGNED TO: System Administrator                          SYSTEM: Active Directory
 
 ====================================================================================
+
+### SCENARIO 17: ORGANIZATIONAL UNIT (OU) PERMISSION DELEGATION
+
+### SCENARIO 17: ORGANIZATIONAL UNIT (OU) PERMISSION DELEGATION
+
+**SCENARIO:** ***In an Active Directory environment, giving Tier 1 Help Desk technicians full Domain Admin rights just so they can reset user passwords is a major security risk (violating the Principle of Least Privilege). Instead, administrators use the Delegation of Control Wizard to grant specific, limited administrative permissions—such as resetting passwords and unlocking accounts—strictly on a single Organizational Unit (OU), keeping the rest of the domain completely protected.***
+
+**USER CASE:** ***A newly onboarded Tier 1 Help Desk technician, Brandon Reed (`breed`), needs to reset passwords and unlock accounts for users inside the `Standard Employees` OU without having Domain Admin privileges or access to executive/service accounts. The System Administrator must create a `Tier1_HelpDesk` security group on `ActiveDirectory-DC01`, delegate password-reset and account-unlock permissions strictly on the `Standard Employees` OU, and verify from `Client01` that Brandon Reed can reset a standard user's password while remaining blocked from modifying accounts in other OUs.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11604                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Access Control & Delegation
+ASSIGNED TO: System Administrator                          SYSTEM: Active Directory
+
+====================================================================================
+
+SUBJECT: Delegate Password Reset & Account Unlock Rights on Standard Employees OU
+
+DESCRIPTION:
+To enforce the Principle of Least Privilege, Tier 1 Help Desk staff must be able to 
+perform routine password resets and account unlocks for standard employees without 
+being added to the `Domain Admins` security group.
+
+A System Administrator must provision a `Tier1_HelpDesk` Global Security Group on 
+`ActiveDirectory-DC01`, add Help Desk technician `Brandon Reed` (`breed`) to the group, 
+run the Delegation of Control Wizard on the `Standard Employees` OU to grant password 
+reset and `lockoutTime` write permissions, and verify on `Client01` that `breed` can 
+reset a user password inside `Standard Employees` while receiving Access Denied on 
+accounts outside that OU.
+
+CONSTRAINTS:
+- Permissions must be delegated via a Global Security Group (`Tier1_HelpDesk`), not directly to a user account.
+- Delegated rights must apply exclusively to the `Standard Employees` OU.
+- Technician account (`breed`) must remain a standard domain user outside the delegated OU.
+
+====================================================================================
+
+### RESOLUTION
+
+1. Logged into <code> ActiveDirectory-DC01 </code> and opened <code> Active Directory Users and Computers </code>
+2. Created a new Global Security Group named <code> Tier1_HelpDesk </code> and a standard user account for technician <code> Brandon Reed </code> (<code> breed </code>), then added <code> breed </code> to <code> Tier1_HelpDesk </code>
+3. Right-clicked the <code> Standard Employees </code> Organizational Unit and selected <code> Delegate Control... </code>
+4. Added <code> Tier1_HelpDesk </code> in the Delegation of Control Wizard and selected <code> Reset user passwords and force password change at next logon </code>
+5. Ran a secondary custom delegation task on <code> Standard Employees </code> granting <code> Read lockoutTime </code> and <code> Write lockoutTime </code> on <code> User objects </code> so the group can unlock locked-out accounts
+
+ <details>
+  <summary> <h3> SCREENSHOTS </h3>  </summary>
+  <img width="539" height="352" alt="image" src="https://github.com/user-attachments/assets/efcdc72c-6558-4df5-9c80-68cf7640b971" /> <br> <br>
+</details>
+
+### VERIFICATION
+
+*`Brandon Reed` (`breed`) launches `Active Directory Users and Computers` under his standard technician credentials and successfully resets a user password inside the `Standard Employees` OU. When attempting to modify or reset passwords for accounts located outside `Standard Employees`, Windows blocks the request with `Access Denied`*
+
+<img width="950" height="412" alt="image" src="https://github.com/user-attachments/assets/280d5e1f-478a-4cef-ac2b-5acfa7c597f4" />
+
+<img width="1553" height="672" alt="image" src="https://github.com/user-attachments/assets/c0e6d2b8-20e0-4579-8608-78c4b9389e05" />
+
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11604                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: Access Control & Delegation
+ASSIGNED TO: System Administrator                          SYSTEM: Active Directory
+
+====================================================================================
+
+### SCENARIO 18: USER RIGHTS ASSIGNMENT MODIFICATION (GPO SECURITY HARDENING)
+
+**SCENARIO:** ***In a Windows domain, User Rights Assignments control sensitive system-level actions on servers and workstations—such as who is allowed to sign in locally, shut down a system, or connect over Remote Desktop Services (RDP). Leaving default logon rights overly broad exposes endpoints and servers to unauthorized interactive sessions or lateral movement. To enforce strict access boundaries, the systems administrator uses Group Policy (GPO) to explicitly define which security groups are permitted to log on locally or remotely, blocking all unauthorized standard users.***
+
+**USER CASE:** ***Security Compliance requires locking down interactive logon privileges on corporate workstations (`Client01`) so only authorized IT personnel and standard employees can sign in locally, while explicitly blocking external contractors (`External_Contractors_SG`) from logging into domain workstations. The System Administrator must create a Group Policy Object (`GPO_Restrict_Workstation_Logon`) on `ActiveDirectory-DC01`, configure the User Rights Assignment policy (`Deny log on locally`) to block `External_Contractors_SG`, link it to the workstation OU, and verify on `Client01` that contractor `Mike Vance` (`mvance`) is blocked from signing in.***
+
+**SUPPORT TICKET**
+
+====================================================================================
+
+TICKET ID: INC-2026-11715                                  PRIORITY: Medium
+STATUS: OPEN                                               CATEGORY: Security Hardening
+ASSIGNED TO: System Administrator                          SYSTEM: Group Policy (GPO)
+
+====================================================================================
+
+SUBJECT: Enforce Workstation Logon Restrictions via User Rights Assignment GPO
+
+DESCRIPTION:
+Security Operations requires restricting interactive workstation access on `Client01` 
+to ensure external third-party contractors (`External_Contractors_SG`) cannot sign 
+into internal domain-joined workstations locally.
+
+A System Administrator must create a dedicated Group Policy Object 
+(`GPO_Restrict_Workstation_Logon`) in Group Policy Management (`gpmc.msc`) on 
+`ActiveDirectory-DC01`, modify the `Deny log on locally` User Rights Assignment 
+setting to include `External_Contractors_SG`, link the GPO to the `Computers` / 
+`Workstations` container, force a policy refresh on `Client01`, and verify that 
+contractor `Mike Vance` (`mvance`) receives a logon restriction error when attempting 
+to sign in.
+
+CONSTRAINTS:
+- Policy must be enforced centrally via Group Policy (`gpmc.msc`), not local `secpol.msc`.
+- Must target the `External_Contractors_SG` Global Security Group.
+- Standard domain employees must retain normal interactive logon access on `Client01`.
+
+====================================================================================
+
+### RESOLUTION
+
+1. Logged into <code> ActiveDirectory-DC01 </code> and opened <code> Group Policy Management </code> (<code> gpmc.msc </code>)
+2. Created a new Group Policy Object named <code> GPO_Restrict_Workstation_Logon </code> and opened it in the Group Policy Management Editor
+3. Navigated to <code> Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > User Rights Assignment </code>
+4. Opened <code> Deny log on locally </code>, enabled the policy setting, and added the <code> External_Contractors_SG </code> security group
+5. Linked <code> GPO_Restrict_Workstation_Logon </code> to the active domain/workstation OU and ran <code> gpupdate /force </code> on <code> Client01 </code>
+
+ <details>
+  <summary> <h3> SCREENSHOTS </h3>  </summary>
+   <!-- Insert screenshots here -->
+</details>
+
+### VERIFICATION
+
+*On `Client01`, an interactive sign-in attempt using external contractor credentials (`Mike Vance` / `mvance`) is immediately blocked at the Windows logon screen with the message: `The sign-in method you're trying to use isn't allowed. For more info, contact your network administrator.`*
+
+### SUPPORT TICKET CLOSED
+
+====================================================================================
+
+TICKET ID: INC-2026-11715                                  PRIORITY: Medium
+STATUS: CLOSED                                             CATEGORY: Security Hardening
+ASSIGNED TO: System Administrator                          SYSTEM: Group Policy (GPO)
+
+====================================================================================
+
