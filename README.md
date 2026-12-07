@@ -2338,48 +2338,39 @@ ASSIGNED TO: System Administrator                          SYSTEM: Active Direct
 
 ====================================================================================
 
-### SCENARIO 20: DISASTER RECOVERY & SYSTEM STATE BACKUP ARCHITECTURE
+ ## PHASE 5: INFRASTRUCTURE REDUNDANCY & CORE REPLICATION
 
-**SCENARIO:** ***In an enterprise Active Directory environment, accidental deletion of critical Organizational Units, corrupted Group Policy Objects, or a catastrophic hardware failure on a Domain Controller can bring authentication and network operations across the entire company to a standstill. To ensure business continuity and meet strict Recovery Time Objectives (RTO), systems administrators implement automated System State backups using Windows Server Backup—capturing the Active Directory database (`ntds.dit`), SYSVOL share, Registry, and Boot files onto a dedicated secondary storage volume.***
+In Phase 5, the `nexus.local` domain eliminates single points of failure by introducing a secondary replica Domain Controller (`ActiveDirectory-DC02`). Deploying a redundant Domain Controller and DNS server on the `VMnet2` segment establishes multi-master Active Directory replication, guaranteeing uninterrupted authentication, directory lookups, and Group Policy delivery during maintenance windows or primary server outages.
 
-**USER CASE:** ***IT Governance requires implementing an automated Disaster Recovery backup strategy for `ActiveDirectory-DC01` before moving the domain controller into production sign-off. The System Administrator must attach a dedicated secondary backup disk (`E:\`) to `ActiveDirectory-DC01`, install the native `Windows-Server-Backup` feature via PowerShell, execute a full System State backup using `wbadmin` to archive `ntds.dit` and `SYSVOL`, and verify via `wbadmin get versions` that a valid, recoverable Active Directory backup snapshot is stored off-volume.***
+1. Provisioned a second Windows Server virtual machine on the isolated <code> VMnet2 </code> network segment and renamed the host to <code> ActiveDirectory-DC02 </code>
+2. Configured a static IPv4 address on <code> ActiveDirectory-DC02 </code> and pointed its Preferred DNS server to <code> ActiveDirectory-DC01 </code> (with loopback <code> 127.0.0.1 </code> as Alternate DNS)
+3. Installed the <code> Active Directory Domain Services </code> role via Server Manager and promoted <code> ActiveDirectory-DC02 </code> as an additional Domain Controller and Global Catalog server in the existing <code> nexus.local </code> domain
+4. Opened <code> Active Directory Sites and Services </code> (<code> dssite.msc </code>) and forced an immediate topology replication check between <code> ActiveDirectory-DC01 </code> and <code> ActiveDirectory-DC02 </code>
+5. Executed <code> repadmin /replsummary </code> to confirm bidirectional multi-master replication health with zero failures
 
-**SUPPORT TICKET**
+ <details>
+  <summary> <h3> SCREENSHOTS </h3>  </summary>
+   <img width="958" height="411" alt="image" src="https://github.com/user-attachments/assets/eff51c36-d726-4212-80dc-38b39382e787" />
+</details>
 
-====================================================================================
+### VERIFICATION
 
-TICKET ID: INC-2026-12014                                  PRIORITY: Critical
-STATUS: OPEN                                               CATEGORY: Disaster Recovery & Continuity
-ASSIGNED TO: System Administrator                          SYSTEM: Windows Server Backup (wbadmin)
+*Running `repadmin /replsummary` confirms healthy bidirectional replication between `ActiveDirectory-DC01` and `ActiveDirectory-DC02` with `0` errors across all directory partitions, and newly created AD objects sync automatically between both controllers*
 
-====================================================================================
+<img width="956" height="394" alt="image" src="https://github.com/user-attachments/assets/cdaba292-8ecb-416f-9c5b-146fa65b4912" />
+<img width="956" height="418" alt="image" src="https://github.com/user-attachments/assets/a7943390-7db4-4467-a3cd-22d8e569bfff" />
 
-SUBJECT: Implement System State Backup Architecture for ActiveDirectory-DC01
+## PHASE 6: CYBERSECURITY SIEM AUDITING
 
-DESCRIPTION:
-To protect the `nexus.local` Active Directory database (`ntds.dit`), SYSVOL directory, 
-and domain configuration against corruption or accidental object deletion, a 
-dedicated System State backup solution must be deployed on `ActiveDirectory-DC01`.
-
-A System Administrator must provision a secondary virtual disk (`E:\`) for isolated 
-backup storage, install the `Windows-Server-Backup` server feature, execute an 
-initial full System State backup targeting `E:\`, and verify the backup catalog 
-and recoverable version metadata via `wbadmin`.
-
-CONSTRAINTS:
-- Backups must be written to a dedicated non-OS volume (`E:\`), never to the `C:\` system drive.
-- Backup scope must explicitly capture the full `SystemState` (Active Directory, SYSVOL, Registry).
-- Recovery catalog must be verified via CLI (`wbadmin get versions`).
-
-====================================================================================
+In Phase 6, the `nexus.local` Active Directory infrastructure is integrated with a centralized Security Information and Event Management (SIEM) platform deployed on Ubuntu Server (`VMnet2`). By installing Wazuh on Ubuntu and deploying the Wazuh Agent onto `ActiveDirectory-DC01`, real-time Windows Security Event Logs—including authentication successes (`Event ID 4624`), failed logon attempts (`Event ID 4625`), and directory modifications—are streamed and indexed for centralized threat hunting and security auditing.
 
 ### RESOLUTION
 
-1. Provisioned and attached a dedicated secondary virtual disk (<code> E:\ </code>, labeled <code> AD_Backups </code>) to <code> ActiveDirectory-DC01 </code> and formatted it as NTFS in Disk Management
-2. Opened an elevated PowerShell console on <code> ActiveDirectory-DC01 </code> and installed the native backup role via <code> Install-WindowsFeature -Name Windows-Server-Backup </code>
-3. Executed a full System State backup targeting the isolated backup drive using <code> wbadmin start systemstatebackup -backuptarget:E: -quiet </code>
-4. Confirmed that the Active Directory database (<code> ntds.dit </code>), <code> SYSVOL </code> share, and system registry completed archiving with zero errors
-5. Verified backup catalog integrity and recovery eligibility by running <code> wbadmin get versions </code>
+1. Provisioned an Ubuntu virtual machine on the isolated <code> VMnet2 </code> network segment with a static IPv4 address and verified bidirectional connectivity with <code> ActiveDirectory-DC01 </code>
+2. Installed the all-in-one <code> Wazuh </code> SIEM stack (Wazuh Indexer, Server, and Dashboard) on Ubuntu and verified web console access over HTTPS
+3. Deployed and registered the Windows <code> Wazuh Agent </code> onto <code> ActiveDirectory-DC01 </code> via elevated PowerShell and started the <code> WazuhSvc </code> background service
+4. Verified that <code> ActiveDirectory-DC01 </code> registered with an <code> Active </code> heartbeat inside the Wazuh Agent management console
+5. Simulated failed domain authentication attempts on <code> ActiveDirectory-DC01 </code> to validate real-time Windows Security Event Log ingestion and SIEM alerting
 
  <details>
   <summary> <h3> SCREENSHOTS </h3>  </summary>
@@ -2388,15 +2379,7 @@ CONSTRAINTS:
 
 ### VERIFICATION
 
-*Running `wbadmin get versions` on `ActiveDirectory-DC01` confirms a valid backup version stored on volume `E:` (`AD_Backups`) with `Can Recover: System State` enabled for authoritative/non-authoritative Active Directory restoration*
+*Inspecting the `Threat Hunting` / `Security Events` console inside the `Wazuh Dashboard` confirms active log ingestion from `ActiveDirectory-DC01`, accurately indexing Windows Security `Event ID 4625` (failed logon attempts) and `Event ID 4624` (successful authentications) with full source host, account, and timestamp telemetry*
 
-### SUPPORT TICKET CLOSED
 
-====================================================================================
-
-TICKET ID: INC-2026-12014                                  PRIORITY: Critical
-STATUS: CLOSED                                             CATEGORY: Disaster Recovery & Continuity
-ASSIGNED TO: System Administrator                          SYSTEM: Windows Server Backup (wbadmin)
-
-====================================================================================
 
