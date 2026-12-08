@@ -2374,12 +2374,25 @@ In Phase 6, the `nexus.local` Active Directory infrastructure is integrated with
 
  <details>
   <summary> <h3> SCREENSHOTS </h3>  </summary>
-   <!-- Insert screenshots here -->
+  <img width="919" height="406" alt="image" src="https://github.com/user-attachments/assets/efbb163f-2969-430e-a4f2-39d69b27927f" /> <br> <br>
+  <img width="919" height="398" alt="image" src="https://github.com/user-attachments/assets/cde3d464-c99b-43f8-a651-7ee5331bf63d" /> <br> <br>
+  <img width="953" height="392" alt="image" src="https://github.com/user-attachments/assets/451dfef4-f74f-4da1-ac00-736d6deac20f" /> <br> <br>
+
+
+
 </details>
 
 ### VERIFICATION
 
 *Inspecting the `Threat Hunting` / `Security Events` console inside the `Wazuh Dashboard` confirms active log ingestion from `ActiveDirectory-DC01`, accurately indexing Windows Security `Event ID 4625` (failed logon attempts) and `Event ID 4624` (successful authentications) with full source host, account, and timestamp telemetry*
+
+ <img width="919" height="398" alt="image" src="https://github.com/user-attachments/assets/cde3d464-c99b-43f8-a651-7ee5331bf63d" /> <br> <br>
+
+ <img width="953" height="392" alt="image" src="https://github.com/user-attachments/assets/451dfef4-f74f-4da1-ac00-736d6deac20f" /> <br> <br>
+
+ <img width="953" height="410" alt="image" src="https://github.com/user-attachments/assets/3122265c-839e-48e5-b4b3-981aef817e86" />
+
+ <img width="952" height="404" alt="image" src="https://github.com/user-attachments/assets/78642282-8f96-4934-91fa-3fe2124a7215" />
 
 
 
